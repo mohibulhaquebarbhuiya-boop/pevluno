@@ -1,0 +1,90 @@
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: NavItem[];
+}
+
+export type ActionDestinationKey =
+  | "FREE_HVAC_WORKFLOWS_URL"
+  | "PAID_HVAC_WORKFLOWS_URL"
+  | "CHECKUP_URL";
+
+/**
+ * Global site configuration and configurable external access/purchase URLs.
+ * Empty URL values intentionally trigger the Phase 2 access/purchase placeholder
+ * state so no fake checkout or assumed domain is rendered.
+ */
+export const siteConfig = {
+  name: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "CoreStack",
+  tagline: "Digital Products, Software & Services",
+  description:
+    "A multi-niche digital business platform offering practical digital products, SaaS software tools, operational workflows, and specialized digital services for modern businesses.",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") ||
+    "https://example.com",
+  actionDestinations: {
+    FREE_HVAC_WORKFLOWS_URL:
+      process.env.NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL?.trim() || "",
+    PAID_HVAC_WORKFLOWS_URL:
+      process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() || "",
+    CHECKUP_URL: process.env.NEXT_PUBLIC_CHECKUP_URL?.trim() || "",
+  } satisfies Record<ActionDestinationKey, string>,
+  navItems: [
+    { label: "Products", href: "/products" },
+    { label: "Categories", href: "/categories" },
+    { label: "Offerings", href: "/offerings" },
+    { label: "How It Works", href: "/#how-it-works" },
+  ] satisfies NavItem[],
+  primaryCta: {
+    label: "Explore Catalog",
+    href: "/products",
+  },
+  footerColumns: [
+    {
+      heading: "Platform",
+      links: [
+        { label: "Core Offerings", href: "/offerings" },
+        { label: "Product Catalog", href: "/products" },
+        { label: "Digital Products", href: "/offerings#digital-products" },
+        { label: "Software & SaaS", href: "/offerings#software-saas" },
+        { label: "Digital Services", href: "/offerings#digital-services" },
+      ],
+    },
+    {
+      heading: "Categories & Featured",
+      links: [
+        { label: "All Categories", href: "/categories" },
+        { label: "HVAC Category", href: "/categories/hvac" },
+        { label: "Website & Web Design", href: "/categories/website-web-design" },
+        {
+          label: "2 Free AI Marketing Workflows",
+          href: "/products/2-free-ai-marketing-workflows-for-hvac-companies",
+        },
+        {
+          label: "15 AI Marketing Workflows ($9)",
+          href: "/products/15-ai-marketing-workflows-for-hvac-companies",
+        },
+        {
+          label: "Free Website & Marketing Checkup",
+          href: "/products/free-website-and-online-marketing-checkup",
+        },
+      ],
+    },
+    {
+      heading: "Overview",
+      links: [
+        { label: "Why These Resources", href: "/#why-us" },
+        { label: "How It Works", href: "/#how-it-works" },
+        { label: "Get Started", href: "/#get-started" },
+      ],
+    },
+  ] satisfies FooterColumn[],
+};
+
+export function getActionDestinationUrl(key: ActionDestinationKey): string {
+  return siteConfig.actionDestinations[key];
+}
