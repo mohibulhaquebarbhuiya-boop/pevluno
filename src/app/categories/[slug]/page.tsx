@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Wrench } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/ui/Container";
@@ -11,17 +10,19 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-  CardFooter,
 } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { IconBox } from "@/components/ui/IconBox";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { CategoryServiceCard } from "@/components/catalog/CategoryServiceCard";
+import { DigitalProductGroupCard } from "@/components/catalog/DigitalProductGroupCard";
 import {
   CATALOG_CATEGORIES,
   getCategoryBySlug,
   getProductsByCategory,
+  getProductsByPillar,
 } from "@/data/catalog";
 
 interface CategoryPageProps {
@@ -46,11 +47,16 @@ export async function generateMetadata({
     };
   }
 
+  const isProductGroupCategory = Boolean(category.productGroups?.length);
   const isServiceCategory =
-    category.categoryGroup === "service" && category.status === "Active";
-  const title = isServiceCategory
-    ? `${category.name} Services`
-    : `${category.name} — Digital Products & Workflows`;
+    category.categoryGroup === "service" &&
+    category.status === "Active" &&
+    !isProductGroupCategory;
+  const title = isProductGroupCategory
+    ? category.name
+    : isServiceCategory
+      ? `${category.name} Services`
+      : `${category.name} — Digital Products & Workflows`;
 
   return {
     title,
@@ -76,7 +82,12 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
 
   const products = getProductsByCategory(category.slug);
   const services = category.services ?? [];
+  const productGroups = category.productGroups ?? [];
   const isActive = category.status === "Active";
+  const isDigitalProductsCategory = isActive && productGroups.length > 0;
+  const activeDigitalProducts = isDigitalProductsCategory
+    ? getProductsByPillar("digital-products")
+    : [];
   const isServiceCategory = category.categoryGroup === "service";
 
   return (
@@ -98,20 +109,28 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 <div className="mb-5 flex flex-wrap items-center gap-2">
                   <Badge variant={isActive ? "accent" : "neutral"}>
                     {isActive
-                      ? isServiceCategory
-                        ? "Active Service Category"
-                        : "Active Industry Category"
+                      ? isDigitalProductsCategory
+                        ? "Active Business Category"
+                        : isServiceCategory
+                          ? "Active Service Category"
+                          : "Active Industry Category"
                       : "Coming Soon"}
                   </Badge>
                   <Badge variant="primary">
-                    {isServiceCategory ? "Top-Level Service Category" : "Industry Category"}
+                    {isDigitalProductsCategory
+                      ? "Top-Level Business Category"
+                      : isServiceCategory
+                        ? "Top-Level Service Category"
+                        : "Industry Category"}
                   </Badge>
                 </div>
 
                 <h1 className="max-w-[680px] text-[2rem] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F172A] sm:text-[2.625rem] lg:text-[2.875rem]">
-                  {isServiceCategory && isActive
-                    ? `${category.name} Services`
-                    : `${category.name} Digital Products & Workflows`}
+                  {isDigitalProductsCategory
+                    ? category.name
+                    : isServiceCategory && isActive
+                      ? `${category.name} Services`
+                      : `${category.name} Digital Products & Workflows`}
                 </h1>
 
                 <p className="mt-5 max-w-[620px] text-base leading-[1.65] text-[#475569] sm:text-lg">
@@ -119,7 +138,12 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  {isActive && services.length > 0 ? (
+                  {isDigitalProductsCategory ? (
+                    <Button href="#product-groups" variant="primary" size="lg">
+                      Explore Product Groups ({productGroups.length})
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    </Button>
+                  ) : isActive && services.length > 0 ? (
                     <Button href="#services" variant="primary" size="lg">
                       View Services ({services.length})
                       <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -156,16 +180,20 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                     </div>
                     <CardTitle className="mt-3 text-[#0F172A]">
                       {isActive
-                        ? isServiceCategory
-                          ? "Core Service Areas"
-                          : "Category Focus Areas"
+                        ? isDigitalProductsCategory
+                          ? "Product Architecture"
+                          : isServiceCategory
+                            ? "Core Service Areas"
+                            : "Category Focus Areas"
                         : "Planned Scope"}
                     </CardTitle>
                     <CardDescription>
                       {isActive
-                        ? isServiceCategory
-                          ? `Core capabilities included in the ${category.name} service category.`
-                          : `Structured workflow areas covered within the ${category.name} catalog.`
+                        ? isDigitalProductsCategory
+                          ? "Practical, ready-to-use digital resources organized for businesses and marketers."
+                          : isServiceCategory
+                            ? `Core capabilities included in the ${category.name} service category.`
+                            : `Structured workflow areas covered within the ${category.name} catalog.`
                         : `Planned workflow and template tracks for ${category.name} when published.`}
                     </CardDescription>
                   </CardHeader>
@@ -191,7 +219,45 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
           </Container>
         </Section>
 
-        {isActive && services.length > 0 ? (
+        {isDigitalProductsCategory ? (
+          <>
+            <Section id="product-groups" surface="soft" bordered>
+              <Container>
+                <SectionHeader
+                  eyebrow={category.name}
+                  title="Digital Product Groups"
+                  description="Structured product tracks for businesses and marketers—separate from Website & Web Design services and Industry Niches."
+                />
+                <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {productGroups.map((group) => (
+                    <DigitalProductGroupCard key={group.id} group={group} />
+                  ))}
+                </div>
+              </Container>
+            </Section>
+
+            {activeDigitalProducts.length > 0 ? (
+              <Section
+                id="active-digital-products"
+                surface="white"
+                className="border-b border-[#E2E8F0]"
+              >
+                <Container>
+                  <SectionHeader
+                    eyebrow="Available Now"
+                    title="Currently Available Digital Products"
+                    description="Existing AI Marketing Workflows products ready to review now while additional Digital Products groups roll out."
+                  />
+                  <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+                    {activeDigitalProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+                </Container>
+              </Section>
+            ) : null}
+          </>
+        ) : isActive && services.length > 0 ? (
           <Section id="services" surface="soft" bordered>
             <Container>
               <SectionHeader
@@ -200,70 +266,14 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 description="Review our core website and web design service offerings below. Select any service to inspect its scope and overview."
               />
               <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {services.map((service) => {
-                  const detailHref = `/categories/${category.slug}/${service.slug}`;
-                  return (
-                    <Card key={service.id} tone="white" interactive className="flex flex-col">
-                      <CardHeader>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <Badge variant="primary">{service.pillarLabel}</Badge>
-                          <Badge variant="accent">Service Offering</Badge>
-                        </div>
-
-                        <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                          <div className="flex items-center gap-3">
-                            <IconBox icon={Wrench} variant="neutral" size="sm" />
-                            <div className="min-w-0">
-                              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569]">
-                                {category.name}
-                              </p>
-                              <p className="text-sm font-semibold text-[#0F172A]">
-                                Active Service Category
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-
-                        <CardTitle className="mt-3 text-[#0F172A]">
-                          <Link
-                            href={detailHref}
-                            className="transition-colors duration-150 hover:text-[#2563EB]"
-                          >
-                            {service.name}
-                          </Link>
-                        </CardTitle>
-                        <CardDescription>{service.summary}</CardDescription>
-                      </CardHeader>
-
-                      <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm text-[#475569]">
-                        {service.scopePoints.map((item) => (
-                          <li key={item} className="flex items-start gap-2">
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]"
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <CardFooter className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-[#475569]">
-                          {category.name}
-                        </span>
-                        <Button href={detailHref} variant="primary" size="sm">
-                          View Service
-                          <ArrowRight
-                            className="h-4 w-4"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  );
-                })}
+                {services.map((service) => (
+                  <CategoryServiceCard
+                    key={service.id}
+                    categorySlug={category.slug}
+                    categoryName={category.name}
+                    service={service}
+                  />
+                ))}
               </div>
             </Container>
           </Section>

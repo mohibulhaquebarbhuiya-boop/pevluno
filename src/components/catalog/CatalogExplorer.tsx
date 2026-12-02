@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Check, Wrench } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   CATALOG_CATEGORIES,
   CATALOG_PILLARS,
@@ -12,6 +11,8 @@ import {
   type PlatformPillarId,
 } from "@/data/catalog";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { CategoryServiceCard } from "@/components/catalog/CategoryServiceCard";
+import { DigitalProductGroupCard } from "@/components/catalog/DigitalProductGroupCard";
 import {
   Card,
   CardHeader,
@@ -20,7 +21,6 @@ import {
   CardFooter,
 } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { IconBox } from "@/components/ui/IconBox";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -39,9 +39,22 @@ export function CatalogExplorer() {
     const matchesPillar =
       selectedPillar === "all" || product.pillar === selectedPillar;
     const matchesCategory =
-      selectedCategory === "all" || product.categorySlug === selectedCategory;
+      selectedCategory === "all" ||
+      product.categorySlug === selectedCategory ||
+      (selectedCategory === "digital-products" &&
+        product.pillar === "digital-products");
     return matchesPillar && matchesCategory;
   });
+
+  const digitalProductsCategory = CATALOG_CATEGORIES.find(
+    (cat) => cat.slug === "digital-products"
+  );
+  const filteredProductGroups =
+    digitalProductsCategory?.productGroups &&
+    (selectedPillar === "all" || selectedPillar === "digital-products") &&
+    (selectedCategory === "all" || selectedCategory === "digital-products")
+      ? digitalProductsCategory.productGroups
+      : [];
 
   const websiteCategory = CATALOG_CATEGORIES.find(
     (cat) => cat.slug === "website-web-design"
@@ -175,6 +188,30 @@ export function CatalogExplorer() {
         </div>
       ) : null}
 
+      {/* Digital Products Category Groups */}
+      {filteredProductGroups.length > 0 && digitalProductsCategory ? (
+        <div>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Digital Products — Product Groups ({filteredProductGroups.length})
+            </h2>
+            <Button
+              href={`/categories/${digitalProductsCategory.slug}`}
+              variant="ghost"
+              size="sm"
+            >
+              View Digital Products Category
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProductGroups.map((group) => (
+              <DigitalProductGroupCard key={group.id} group={group} />
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       {/* Active Website & Web Design Service Offerings */}
       {filteredCategoryServices.length > 0 && websiteCategory ? (
         <div>
@@ -192,53 +229,14 @@ export function CatalogExplorer() {
             </Button>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCategoryServices.map((service) => {
-              const serviceHref = `/categories/${websiteCategory.slug}/${service.slug}`;
-              return (
-                <Card key={service.id} tone="white" interactive className="flex flex-col">
-                  <CardHeader>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="primary">{service.pillarLabel}</Badge>
-                      <Badge variant="accent">Service Offering</Badge>
-                    </div>
-                    <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                      <div className="flex items-center gap-3">
-                        <IconBox icon={Wrench} variant="neutral" size="sm" />
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569]">
-                            {websiteCategory.name}
-                          </p>
-                          <p className="text-sm font-semibold text-[#0F172A]">
-                            Active Service Category
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <CardTitle className="mt-3 text-[#0F172A]">
-                      <Link
-                        href={serviceHref}
-                        className="transition-colors duration-150 hover:text-[#2563EB]"
-                      >
-                        {service.name}
-                      </Link>
-                    </CardTitle>
-                    <CardDescription>{service.summary}</CardDescription>
-                  </CardHeader>
-                  <CardFooter className="mt-auto flex flex-wrap items-center justify-between gap-2">
-                    <Link
-                      href={`/categories/${websiteCategory.slug}`}
-                      className="text-xs font-semibold text-[#475569] transition-colors duration-150 hover:text-[#0F172A]"
-                    >
-                      {websiteCategory.name}
-                    </Link>
-                    <Button href={serviceHref} variant="primary" size="sm">
-                      View Service
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </Button>
-                  </CardFooter>
-                </Card>
-              );
-            })}
+            {filteredCategoryServices.map((service) => (
+              <CategoryServiceCard
+                key={service.id}
+                categorySlug={websiteCategory.slug}
+                categoryName={websiteCategory.name}
+                service={service}
+              />
+            ))}
           </div>
         </div>
       ) : null}
@@ -289,6 +287,7 @@ export function CatalogExplorer() {
       ) : null}
 
       {filteredProducts.length === 0 &&
+      filteredProductGroups.length === 0 &&
       filteredCategoryServices.length === 0 &&
       filteredUpcoming.length === 0 ? (
         <Card tone="soft" className="text-center">

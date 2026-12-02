@@ -100,16 +100,16 @@ export const homepagePillars: HomepagePillarItem[] = [
     tag: "Templates & Workflows",
     status: "Active",
     description:
-      "Structured templates, operational guides, and AI marketing workflow packs built for practical, repeatable business execution.",
+      "Practical, ready-to-use AI workflows, marketing templates, business documents, prompt packs, and playbooks for businesses and marketers.",
     highlights: [
-      "2 Free AI Marketing Workflows for HVAC Companies",
-      "15 AI Marketing Workflows for HVAC Companies ($9)",
-      "Cross-industry Business Templates (Coming Soon)",
+      "AI Marketing Workflows & Prompt Packs",
+      "Marketing & Business Templates & Playbooks",
+      "Includes active HVAC workflows (Free & $9)",
     ],
     icon: FileText,
     accentTone: "primary",
-    href: "/products",
-    ctaLabel: "View digital products",
+    href: "/categories/digital-products",
+    ctaLabel: "Explore Digital Products",
   },
   {
     id: "software-saas",

@@ -23,15 +23,20 @@ export function CategoryCard({ category, productCount = 0 }: CategoryCardProps) 
   const isActive = category.status === "Active";
   const href = `/categories/${category.slug}`;
   const serviceCount = category.services?.length ?? 0;
-  const activeCount = serviceCount > 0 ? serviceCount : productCount;
-  const unitLabel =
+  const productGroupCount = category.productGroups?.length ?? 0;
+  const activeCount =
     serviceCount > 0
-      ? activeCount === 1
-        ? "Service"
-        : "Services"
-      : activeCount === 1
-        ? "Product"
-        : "Products";
+      ? serviceCount
+      : productGroupCount > 0
+        ? productGroupCount
+        : productCount;
+  const badgeLabel = !isActive
+    ? category.status
+    : serviceCount > 0
+      ? `${activeCount} ${activeCount === 1 ? "Service" : "Services"} Active`
+      : productGroupCount > 0
+        ? `${activeCount} ${activeCount === 1 ? "Product Group" : "Product Groups"}`
+        : `${activeCount} ${activeCount === 1 ? "Product" : "Products"} Active`;
 
   return (
     <Link href={href} className="group block h-full rounded-[var(--radius-lg)]">
@@ -49,7 +54,7 @@ export function CategoryCard({ category, productCount = 0 }: CategoryCardProps) 
               size="md"
             />
             <Badge variant={isActive ? "accent" : "neutral"}>
-              {isActive ? `${activeCount} ${unitLabel} Active` : category.status}
+              {badgeLabel}
             </Badge>
           </div>
           <CardTitle className="mt-2 text-[#0F172A] transition-colors duration-150 group-hover:text-[#2563EB]">

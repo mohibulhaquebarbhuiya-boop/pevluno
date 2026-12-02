@@ -118,17 +118,21 @@ export default function OfferingsPage() {
                   <CardFooter className="flex items-center justify-between">
                     <Button
                       href={
-                        pillar.id === "software-saas"
-                          ? "/categories"
-                          : "/products"
+                        pillar.id === "digital-products"
+                          ? "/categories/digital-products"
+                          : pillar.id === "software-saas"
+                            ? "/categories"
+                            : "/products"
                       }
                       variant="ghost"
                       size="sm"
                       className="-ml-2"
                     >
-                      {pillar.id === "software-saas"
-                        ? "Explore category roadmap"
-                        : "View available catalog"}
+                      {pillar.id === "digital-products"
+                        ? "Explore Digital Products"
+                        : pillar.id === "software-saas"
+                          ? "Explore category roadmap"
+                          : "View available catalog"}
                       <ArrowRight
                         className="h-4 w-4"
                         strokeWidth={1.75}

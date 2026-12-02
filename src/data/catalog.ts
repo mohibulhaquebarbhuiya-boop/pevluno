@@ -13,6 +13,8 @@ import {
   Layers,
   Wrench,
   Globe,
+  Workflow,
+  BookOpen,
 } from "lucide-react";
 import { siteConfig, type ActionDestinationKey } from "@/config/site";
 
@@ -22,6 +24,7 @@ export type PlatformPillarId =
   | "digital-services";
 
 export type CategorySlug =
+  | "digital-products"
   | "hvac"
   | "website-web-design"
   | "dental"
@@ -54,6 +57,17 @@ export interface CategoryServiceOffering {
   scopePoints: string[];
 }
 
+export interface DigitalProductGroup {
+  id: string;
+  slug: string;
+  name: string;
+  status: "Active" | "Coming Soon";
+  summary: string;
+  icon: LucideIcon;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
 export interface CatalogCategory {
   id: CategorySlug;
   slug: CategorySlug;
@@ -65,6 +79,7 @@ export interface CatalogCategory {
   icon: LucideIcon;
   plannedTracks: string[];
   services?: CategoryServiceOffering[];
+  productGroups?: DigitalProductGroup[];
 }
 
 export interface ProductContentModule {
@@ -244,6 +259,80 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
           "Navigation and user-flow friction reduction",
           "Mobile usability and readability refinements",
         ],
+      },
+    ],
+  },
+  {
+    id: "digital-products",
+    slug: "digital-products",
+    name: "Digital Products",
+    categoryGroup: "service",
+    summary:
+      "Practical, ready-to-use AI workflows, marketing templates, business documents, prompt packs, and playbooks for businesses and marketers.",
+    overview:
+      `A top-level business category of ${siteConfig.name} offering practical, ready-to-use digital resources for businesses and marketers—organized across scalable product groups separate from web design services and industry niches.`,
+    status: "Active",
+    icon: FileText,
+    plannedTracks: [
+      "AI marketing workflows and structured prompt packs",
+      "Marketing templates, swipe files, and business documents",
+      "Repeatable marketing and business playbooks",
+    ],
+    productGroups: [
+      {
+        id: "ai-marketing-workflows-group",
+        slug: "ai-marketing-workflows",
+        name: "AI Marketing Workflows",
+        status: "Active",
+        summary:
+          "Structured AI-assisted marketing workflows built to simplify recurring local visibility, campaign tasks, and lead follow-up.",
+        icon: Workflow,
+        ctaLabel: "View Products",
+        ctaHref: "/categories/digital-products#active-digital-products",
+      },
+      {
+        id: "marketing-templates-swipe-files",
+        slug: "marketing-templates-swipe-files",
+        name: "Marketing Templates & Swipe Files",
+        status: "Coming Soon",
+        summary:
+          "Reusable messaging frameworks, outreach templates, and campaign swipe files structured for everyday marketing execution.",
+        icon: Megaphone,
+        ctaLabel: "Explore Products",
+        ctaHref: "/products",
+      },
+      {
+        id: "business-templates-documents",
+        slug: "business-templates-documents",
+        name: "Business Templates & Documents",
+        status: "Coming Soon",
+        summary:
+          "Standard operating procedures, client intake sheets, onboarding checklists, and practical operational documents.",
+        icon: FolderKanban,
+        ctaLabel: "Explore Products",
+        ctaHref: "/products",
+      },
+      {
+        id: "prompt-packs-ai-resources",
+        slug: "prompt-packs-ai-resources",
+        name: "Prompt Packs & AI Resources",
+        status: "Coming Soon",
+        summary:
+          "Organized prompt libraries and plain-English AI reference guides designed for consistent results across standard AI tools.",
+        icon: Sparkles,
+        ctaLabel: "Explore Products",
+        ctaHref: "/products",
+      },
+      {
+        id: "marketing-business-playbooks",
+        slug: "marketing-business-playbooks",
+        name: "Marketing & Business Playbooks",
+        status: "Coming Soon",
+        summary:
+          "Step-by-step operational playbooks covering repeatable marketing routines and structured business workflows.",
+        icon: BookOpen,
+        ctaLabel: "Explore Products",
+        ctaHref: "/products",
       },
     ],
   },
@@ -765,6 +854,10 @@ export function getProductsByCategory(categorySlug: CategorySlug): CatalogProduc
   return CATALOG_PRODUCTS.filter(
     (product) => product.categorySlug === categorySlug
   );
+}
+
+export function getProductsByPillar(pillar: PlatformPillarId): CatalogProduct[] {
+  return CATALOG_PRODUCTS.filter((product) => product.pillar === pillar);
 }
 
 export function getRelatedProducts(
