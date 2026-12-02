@@ -19,8 +19,8 @@ export function CategoriesSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             eyebrow="Browse Categories"
-            title="Service Categories & Multi-Niche Coverage"
-            description="Explore top-level business and service categories such as Website & Web Design alongside industry categories like HVAC and upcoming verticals."
+            title="Service Categories & Industry Niches"
+            description="Website & Web Design and cross-industry business services are organized separately from industry-specific niches such as HVAC and upcoming local verticals."
           />
           <Button
             href="/categories"
@@ -34,7 +34,7 @@ export function CategoriesSection() {
         </div>
 
         <div className="mt-12 space-y-12">
-          <div>
+          <div id="service-categories">
             <h3 className="mb-5 text-base font-bold uppercase tracking-[0.06em] text-[#475569]">
               Business &amp; Service Categories
             </h3>
@@ -49,7 +49,7 @@ export function CategoriesSection() {
             </div>
           </div>
 
-          <div>
+          <div id="industry-categories">
             <h3 className="mb-5 text-base font-bold uppercase tracking-[0.06em] text-[#475569]">
               Industry Categories
             </h3>

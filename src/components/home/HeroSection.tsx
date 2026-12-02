@@ -12,17 +12,17 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="animate-fade-up lg:col-span-7">
             <Badge variant="primary" className="mb-5">
-              Multi-Niche Digital Business Platform
+              Multi-Pillar Digital Business Platform
             </Badge>
 
             <h1 className="max-w-[680px] text-[2.25rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0F172A] sm:text-[2.875rem] lg:text-[3.25rem]">
-              Digital Products, Software &amp; Services for Modern Businesses
+              Digital Products, Software, Web Design &amp; Services for Businesses
             </h1>
 
             <p className="mt-5 max-w-[580px] text-base leading-[1.65] text-[#475569] sm:text-lg">
-              Practical digital templates, focused SaaS software, operational workflows,
-              and implementation services structured for service trades, agencies, and
-              modern business teams.
+              A unified platform bringing together practical digital products, upcoming
+              SaaS tools, dedicated website &amp; web design, digital marketing workflows,
+              implementation support, and expanding industry niches.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -37,21 +37,21 @@ export function HeroSection() {
 
             <div className="mt-9 grid grid-cols-1 gap-4 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Digital Products</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Products &amp; SaaS</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Templates, SOP kits &amp; prompt systems
+                  Active workflow packs &amp; upcoming cloud tools
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Software Tools</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Web Design &amp; Marketing</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Focused browser-based SaaS utilities
+                  Dedicated website services &amp; marketing checkups
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Digital Services</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Setup &amp; Industry Niches</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Workflow configuration &amp; setup support
+                  Implementation support &amp; vertical tracks (HVAC active)
                 </p>
               </div>
             </div>

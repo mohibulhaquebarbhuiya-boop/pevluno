@@ -14,11 +14,12 @@ export function FinalCtaSection() {
                 Unified Platform Foundation
               </p>
               <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#FFFFFF] sm:text-[2.125rem]">
-                Ready to Explore Digital Products, Software &amp; Services?
+                Explore Digital Products, Software, Web Design &amp; Services
               </h2>
               <p className="mt-4 text-base leading-[1.65] text-[#FFFFFF]/80">
-                Review the core offering pillars and upcoming multi-niche categories as the
-                platform catalog expands into dedicated product, SaaS, and service tracks.
+                Start with active HVAC workflows, our complimentary website &amp;
+                marketing checkup, or Website &amp; Web Design services while upcoming
+                software and industry tracks roll out.
               </p>
             </div>
 

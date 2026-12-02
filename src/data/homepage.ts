@@ -7,6 +7,9 @@ import {
   Blocks,
   Compass,
   BookOpen,
+  Globe,
+  Megaphone,
+  Building2,
 } from "lucide-react";
 
 export interface PillarItem {
@@ -17,6 +20,19 @@ export interface PillarItem {
   highlights: string[];
   icon: LucideIcon;
   accentTone: "primary" | "accent" | "navy";
+}
+
+export interface HomepagePillarItem {
+  id: string;
+  title: string;
+  tag: string;
+  status: "Active" | "Coming Soon";
+  description: string;
+  highlights: string[];
+  icon: LucideIcon;
+  accentTone: "primary" | "accent" | "navy";
+  href: string;
+  ctaLabel: string;
 }
 
 export interface BenefitItem {
@@ -74,6 +90,111 @@ export const offeringPillars: PillarItem[] = [
     ],
     icon: Wrench,
     accentTone: "navy",
+  },
+];
+
+export const homepagePillars: HomepagePillarItem[] = [
+  {
+    id: "digital-products",
+    title: "Digital Products",
+    tag: "Templates & Workflows",
+    status: "Active",
+    description:
+      "Structured templates, operational guides, and AI marketing workflow packs built for practical, repeatable business execution.",
+    highlights: [
+      "2 Free AI Marketing Workflows for HVAC Companies",
+      "15 AI Marketing Workflows for HVAC Companies ($9)",
+      "Cross-industry Business Templates (Coming Soon)",
+    ],
+    icon: FileText,
+    accentTone: "primary",
+    href: "/products",
+    ctaLabel: "View digital products",
+  },
+  {
+    id: "software-saas",
+    title: "Software & SaaS",
+    tag: "Cloud Applications",
+    status: "Coming Soon",
+    description:
+      "Focused browser-based software utilities and lightweight SaaS tools planned across upcoming platform phases.",
+    highlights: [
+      "Lightweight intake and scheduling utilities (Planned)",
+      "Workflow and campaign organization tools (Planned)",
+      "Modular browser-first architecture (Coming Soon)",
+    ],
+    icon: Layers,
+    accentTone: "accent",
+    href: "/offerings#software-saas",
+    ctaLabel: "Explore software roadmap",
+  },
+  {
+    id: "website-web-design",
+    title: "Website & Web Design",
+    tag: "Service Category",
+    status: "Active",
+    description:
+      "Dedicated top-level web design services—separate from industry niches—built for clarity, responsiveness, and conversion.",
+    highlights: [
+      "Website Creation & Website Redesign",
+      "Landing Page Creation & Website Maintenance",
+      "Website Conversion Optimization",
+    ],
+    icon: Globe,
+    accentTone: "primary",
+    href: "/categories/website-web-design",
+    ctaLabel: "Explore web design services",
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    tag: "Reviews & Workflows",
+    status: "Active",
+    description:
+      "Practical marketing evaluations and structured campaign workflows to strengthen local visibility, messaging, and lead follow-up.",
+    highlights: [
+      "Free Website & Online Marketing Checkup",
+      "Active HVAC AI marketing workflow packs",
+      "Cross-industry AI Marketing & Workflows (Coming Soon)",
+    ],
+    icon: Megaphone,
+    accentTone: "accent",
+    href: "/products/free-website-and-online-marketing-checkup",
+    ctaLabel: "Explore marketing resources",
+  },
+  {
+    id: "implementation-setup",
+    title: "Implementation & Setup",
+    tag: "Digital Services",
+    status: "Active",
+    description:
+      "Structured evaluation, workflow configuration, and setup support to help businesses put websites and digital tools into practice.",
+    highlights: [
+      "Complimentary Website & Marketing Checkup (Active)",
+      "Workflow configuration & documentation setup (Coming Soon)",
+      "Tailored implementation support (Coming Soon)",
+    ],
+    icon: Wrench,
+    accentTone: "navy",
+    href: "/offerings#digital-services",
+    ctaLabel: "View implementation scope",
+  },
+  {
+    id: "industry-niches",
+    title: "Industry Niches",
+    tag: "Multi-Niche Rollout",
+    status: "Active",
+    description:
+      "Dedicated industry tracks starting with active HVAC resources and expanding across additional local service verticals.",
+    highlights: [
+      "HVAC category active (3 offerings available)",
+      "Dental, Plumbing, Roofing & Cleaning (Coming Soon)",
+      "Real Estate & Other Local Services (Coming Soon)",
+    ],
+    icon: Building2,
+    accentTone: "navy",
+    href: "/categories",
+    ctaLabel: "Browse industry niches",
   },
 ];
 
