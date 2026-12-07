@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 import { CATALOG_CATEGORIES, CATALOG_PRODUCTS } from "@/data/catalog";
 
 /**
  * Dynamic XML sitemap covering all core, category, service, and product routes.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl;
+  const baseUrl = brandConfig.siteUrl;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

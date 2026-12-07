@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CategoryCard } from "@/components/catalog/CategoryCard";
 import { CATALOG_CATEGORIES, getProductsByCategory } from "@/data/catalog";
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: "Browse Categories — Services & Industry Niches",
@@ -55,7 +55,7 @@ export default function CategoriesPage() {
                   Browse Business &amp; Industry Categories
                 </h1>
                 <p className="mt-4 text-base leading-[1.65] text-[#475569] sm:text-lg">
-                  {siteConfig.name} separates top-level business and service
+                  {brandConfig.name} separates top-level business and service
                   categories—including Website &amp; Web Design—from specific
                   industry categories such as HVAC and upcoming local verticals.
                 </p>

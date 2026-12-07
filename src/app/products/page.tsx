@@ -8,19 +8,19 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { CatalogExplorer } from "@/components/catalog/CatalogExplorer";
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: "Product Catalog — Digital Products, Software & Services",
   description:
-    `Browse the ${siteConfig.name} multi-niche catalog across Digital Products, Software & SaaS, and Digital Services.`,
+    `Browse the ${brandConfig.name} multi-niche catalog across Digital Products, Software & SaaS, and Digital Services.`,
   alternates: {
     canonical: "/products",
   },
   openGraph: {
     title: "Product Catalog — Digital Products, Software & Services",
     description:
-      `Browse the ${siteConfig.name} multi-niche catalog across Digital Products, Software & SaaS, and Digital Services.`,
+      `Browse the ${brandConfig.name} multi-niche catalog across Digital Products, Software & SaaS, and Digital Services.`,
     url: "/products",
   },
 };

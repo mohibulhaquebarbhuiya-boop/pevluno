@@ -1,3 +1,5 @@
+import { brandConfig } from "@/config/brand";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -15,17 +17,15 @@ export type ActionDestinationKey =
 
 /**
  * Global site configuration and configurable external access/purchase URLs.
+ * Brand identity fields are sourced from @/config/brand.
  * Empty URL values intentionally trigger the Phase 2 access/purchase placeholder
  * state so no fake checkout or assumed domain is rendered.
  */
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "CoreStack",
-  tagline: "Digital Products, Software & Services",
-  description:
-    "A multi-niche digital business platform offering practical digital products, SaaS software tools, operational workflows, and specialized digital services for modern businesses.",
-  siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") ||
-    "https://example.com",
+  name: brandConfig.name,
+  tagline: brandConfig.tagline,
+  description: brandConfig.description,
+  siteUrl: brandConfig.siteUrl,
   actionDestinations: {
     FREE_HVAC_WORKFLOWS_URL:
       process.env.NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL?.trim() || "",

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 import { cn } from "@/lib/cn";
 
 export interface BrandMarkProps {
@@ -39,7 +39,7 @@ export function BrandMark({ tone = "light", className }: BrandMarkProps) {
           isDark ? "text-[#FFFFFF]" : "text-[#0F172A]"
         )}
       >
-        {siteConfig.name}
+        {brandConfig.name}
       </span>
     </span>
   );

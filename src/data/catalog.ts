@@ -16,7 +16,8 @@ import {
   Workflow,
   BookOpen,
 } from "lucide-react";
-import { siteConfig, type ActionDestinationKey } from "@/config/site";
+import { brandConfig } from "@/config/brand";
+import type { ActionDestinationKey } from "@/config/site";
 
 export type PlatformPillarId =
   | "digital-products"
@@ -176,7 +177,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     summary:
       "Website creation, website redesign, landing page creation, website maintenance, and conversion optimization services.",
     overview:
-      `A core service category of ${siteConfig.name} providing website creation, website redesign, landing page creation, ongoing website maintenance, and website conversion optimization for modern businesses.`,
+      `A core service category of ${brandConfig.name} providing website creation, website redesign, landing page creation, ongoing website maintenance, and website conversion optimization for modern businesses.`,
     status: "Active",
     icon: Globe,
     plannedTracks: [
@@ -270,7 +271,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     summary:
       "Practical, ready-to-use AI workflows, marketing templates, business documents, prompt packs, and playbooks for businesses and marketers.",
     overview:
-      `A top-level business category of ${siteConfig.name} offering practical, ready-to-use digital resources for businesses and marketers—organized across scalable product groups separate from web design services and industry niches.`,
+      `A top-level business category of ${brandConfig.name} offering practical, ready-to-use digital resources for businesses and marketers—organized across scalable product groups separate from web design services and industry niches.`,
     status: "Active",
     icon: FileText,
     plannedTracks: [
@@ -378,7 +379,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     summary:
       "Active marketing workflows and practical digital resources tailored for heating and cooling businesses.",
     overview:
-      `HVAC is the first active industry category inside the multi-niche ${siteConfig.name} catalog. The resources here focus on practical, plain-English AI marketing workflows that help U.S. HVAC companies handle recurring local visibility and lead follow-up tasks without agency retainers.`,
+      `HVAC is the first active industry category inside the multi-niche ${brandConfig.name} catalog. The resources here focus on practical, plain-English AI marketing workflows that help U.S. HVAC companies handle recurring local visibility and lead follow-up tasks without agency retainers.`,
     status: "Active",
     icon: Thermometer,
     plannedTracks: [
@@ -823,7 +824,7 @@ export const UPCOMING_PILLAR_PREVIEWS: UpcomingPillarPreview[] = [
     plannedScope: [
       "Lightweight intake and scheduling tools",
       "Workflow and campaign organization utilities",
-      `Clean browser-first interfaces sharing the ${siteConfig.name} system`,
+      `Clean browser-first interfaces sharing the ${brandConfig.name} system`,
     ],
   },
   {

@@ -7,7 +7,7 @@ export interface BreadcrumbItem {
 }
 
 /**
- * Accessible breadcrumb navigation reusing the locked CoreStack type and color tokens.
+ * Accessible breadcrumb navigation reusing the locked PEVLUNO type and color tokens.
  */
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (

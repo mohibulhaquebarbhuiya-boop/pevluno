@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight } from "lucide-react";
+import { brandConfig } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -49,7 +50,7 @@ export function Header() {
           <Link
             href="/"
             className="inline-flex items-center rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
-            aria-label={`${siteConfig.name} home`}
+            aria-label={brandConfig.homeAriaLabel}
           >
             <BrandMark tone="light" />
           </Link>

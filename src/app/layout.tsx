@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,23 +11,23 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL(brandConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline} for Modern Businesses`,
-    template: `%s | ${siteConfig.name}`,
+    default: brandConfig.defaultTitle,
+    template: brandConfig.titleTemplate,
   },
-  description: siteConfig.description,
+  description: brandConfig.description,
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.tagline} for Modern Businesses`,
-    description: siteConfig.description,
+    locale: brandConfig.locale,
+    siteName: brandConfig.name,
+    title: brandConfig.defaultTitle,
+    description: brandConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline} for Modern Businesses`,
-    description: siteConfig.description,
+    title: brandConfig.defaultTitle,
+    description: brandConfig.description,
   },
 };
 

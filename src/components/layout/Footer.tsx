@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { brandConfig } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -16,16 +17,16 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center rounded-[var(--radius-sm)] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
-              aria-label={`${siteConfig.name} home`}
+              aria-label={brandConfig.homeAriaLabel}
             >
               <BrandMark tone="dark" />
             </Link>
             <p className="mt-4 max-w-[380px] text-[0.9375rem] leading-[1.65] text-[#FFFFFF]/75">
-              {siteConfig.description}
+              {brandConfig.description}
             </p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[#FFFFFF]/15 bg-[#FFFFFF]/5 px-3 py-1.5 text-xs font-medium text-[#FFFFFF]/80">
               <span className="h-2 w-2 rounded-full bg-[#14B8A6]" aria-hidden="true" />
-              Multi-Niche Platform Architecture
+              {brandConfig.architectureBadge}
             </div>
           </div>
 
@@ -53,8 +54,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[#FFFFFF]/12 pt-8 text-xs text-[#FFFFFF]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>{siteConfig.name} — {siteConfig.tagline}</p>
-          <p>Unified Design System &bull; Multi-Niche Architecture</p>
+          <p>{brandConfig.name} — {brandConfig.tagline}</p>
+          <p>{brandConfig.footerSystemLabel} &bull; {brandConfig.footerArchitectureLabel}</p>
         </div>
       </Container>
     </footer>

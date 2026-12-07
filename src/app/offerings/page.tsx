@@ -16,19 +16,19 @@ import { IconBox } from "@/components/ui/IconBox";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { offeringPillars } from "@/data/homepage";
-import { siteConfig } from "@/config/site";
+import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: "Core Offerings — Digital Products, Software & Services",
   description:
-    `Explore the three ${siteConfig.name} platform pillars: Digital Products, Software & SaaS, and Digital Services built for modern multi-niche businesses.`,
+    `Explore the three ${brandConfig.name} platform pillars: Digital Products, Software & SaaS, and Digital Services built for modern multi-niche businesses.`,
   alternates: {
     canonical: "/offerings",
   },
   openGraph: {
     title: "Core Offerings — Digital Products, Software & Services",
     description:
-      `Explore the three ${siteConfig.name} platform pillars: Digital Products, Software & SaaS, and Digital Services built for modern multi-niche businesses.`,
+      `Explore the three ${brandConfig.name} platform pillars: Digital Products, Software & SaaS, and Digital Services built for modern multi-niche businesses.`,
     url: "/offerings",
   },
 };
@@ -55,7 +55,7 @@ export default function OfferingsPage() {
                   Three Core Pillars Built Under One System
                 </h1>
                 <p className="mt-4 text-base leading-[1.65] text-[#475569] sm:text-lg">
-                  {siteConfig.name} brings together ready-to-use digital products,
+                  {brandConfig.name} brings together ready-to-use digital products,
                   focused SaaS software tools, and practical digital services
                   across multiple business niches.
                 </p>
