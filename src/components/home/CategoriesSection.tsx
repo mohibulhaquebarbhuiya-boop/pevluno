@@ -20,7 +20,7 @@ export function CategoriesSection() {
           <SectionHeader
             eyebrow="Browse Categories"
             title="Service Categories & Industry Niches"
-            description="Website & Web Design and cross-industry business services are organized separately from industry-specific niches such as HVAC and upcoming local verticals."
+            description="Digital Products, Website & Web Design, and Digital Marketing tracks remain distinct top-level categories—kept completely separate from Industry Niches such as HVAC."
           />
           <Button
             href="/categories"

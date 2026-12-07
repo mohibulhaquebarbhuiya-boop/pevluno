@@ -74,7 +74,10 @@ export function Button(props: ButtonProps) {
     const isNativeAnchor =
       href.startsWith("#") ||
       href.startsWith("http://") ||
-      href.startsWith("https://");
+      href.startsWith("https://") ||
+      href.startsWith("/downloads/") ||
+      href.toLowerCase().endsWith(".pdf") ||
+      linkProps.target === "_blank";
 
     if (isNativeAnchor) {
       return (

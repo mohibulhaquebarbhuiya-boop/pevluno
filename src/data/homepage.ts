@@ -134,7 +134,7 @@ export const homepagePillars: HomepagePillarItem[] = [
     tag: "Service Category",
     status: "Active",
     description:
-      "Dedicated top-level web design services—separate from industry niches—built for clarity, responsiveness, and conversion.",
+      "Dedicated top-level website and web design services—completely separate from digital marketing and industry niches—built for clarity and usability.",
     highlights: [
       "Website Creation & Website Redesign",
       "Landing Page Creation & Website Maintenance",
@@ -143,15 +143,15 @@ export const homepagePillars: HomepagePillarItem[] = [
     icon: Globe,
     accentTone: "primary",
     href: "/categories/website-web-design",
-    ctaLabel: "Explore web design services",
+    ctaLabel: "Explore Website & Web Design",
   },
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    tag: "Reviews & Workflows",
+    tag: "Marketing Pillar",
     status: "Active",
     description:
-      "Practical marketing evaluations and structured campaign workflows to strengthen local visibility, messaging, and lead follow-up.",
+      "Dedicated digital marketing evaluations and structured campaign workflows to strengthen local visibility, messaging, and lead follow-up.",
     highlights: [
       "Free Website & Online Marketing Checkup",
       "Active HVAC AI marketing workflow packs",
@@ -160,7 +160,7 @@ export const homepagePillars: HomepagePillarItem[] = [
     icon: Megaphone,
     accentTone: "accent",
     href: "/products/free-website-and-online-marketing-checkup",
-    ctaLabel: "Explore marketing resources",
+    ctaLabel: "Explore Digital Marketing",
   },
   {
     id: "implementation-setup",
@@ -168,16 +168,16 @@ export const homepagePillars: HomepagePillarItem[] = [
     tag: "Digital Services",
     status: "Active",
     description:
-      "Structured evaluation, workflow configuration, and setup support to help businesses put websites and digital tools into practice.",
+      "Structured configuration, setup support, and practical onboarding to help businesses put digital tools and workflows into operation.",
     highlights: [
-      "Complimentary Website & Marketing Checkup (Active)",
+      "Complimentary review & setup intake (Active)",
       "Workflow configuration & documentation setup (Coming Soon)",
       "Tailored implementation support (Coming Soon)",
     ],
     icon: Wrench,
     accentTone: "navy",
     href: "/offerings#digital-services",
-    ctaLabel: "View implementation scope",
+    ctaLabel: "View Implementation & Setup",
   },
   {
     id: "industry-niches",

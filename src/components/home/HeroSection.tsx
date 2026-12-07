@@ -35,23 +35,41 @@ export function HeroSection() {
               </Button>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-4 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
+            <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Products &amp; SaaS</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Digital Products</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Active workflow packs &amp; upcoming cloud tools
+                  Workflows, templates &amp; playbooks
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Web Design &amp; Marketing</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Software &amp; SaaS</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Dedicated website services &amp; marketing checkups
+                  Upcoming browser-based tools
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Setup &amp; Industry Niches</p>
+                <p className="text-sm font-semibold text-[#0F172A]">Website &amp; Web Design</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Implementation support &amp; vertical tracks (HVAC active)
+                  Dedicated website services
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#0F172A]">Digital Marketing</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                  Marketing checkups &amp; workflows
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#0F172A]">Implementation &amp; Setup</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                  Configuration &amp; onboarding support
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#0F172A]">Industry Niches</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                  HVAC active &amp; expanding verticals
                 </p>
               </div>
             </div>
