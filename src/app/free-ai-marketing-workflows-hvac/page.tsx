@@ -33,6 +33,8 @@ import {
 const FREE_OFFER_SLUG = "2-free-ai-marketing-workflows-for-hvac-companies";
 const FREE_OFFER_PDF_PATH =
   "/downloads/pevluno-2-free-ai-marketing-workflows-hvac.pdf";
+const FREE_OFFER_PDF_FILENAME =
+  "PEVLUNO_2_Free_AI_Marketing_Workflows_for_HVAC_Companies.pdf";
 
 export const metadata: Metadata = {
   title: "2 Free AI Marketing Workflows for HVAC Companies",
@@ -102,8 +104,7 @@ export default function FreeAiMarketingWorkflowsHvacPage() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Button
                     href={pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download={FREE_OFFER_PDF_FILENAME}
                     variant="primary"
                     size="lg"
                   >
@@ -116,7 +117,7 @@ export default function FreeAiMarketingWorkflowsHvacPage() {
                   </Button>
                   <Button
                     href={pdfUrl}
-                    download="PEVLUNO_2_Free_AI_Marketing_Workflows_for_HVAC_Companies.pdf"
+                    download={FREE_OFFER_PDF_FILENAME}
                     variant="outline"
                     size="lg"
                   >
@@ -301,8 +302,7 @@ export default function FreeAiMarketingWorkflowsHvacPage() {
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button
                   href={pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download={FREE_OFFER_PDF_FILENAME}
                   variant="primary"
                   size="lg"
                 >
@@ -315,7 +315,7 @@ export default function FreeAiMarketingWorkflowsHvacPage() {
                 </Button>
                 <Button
                   href={pdfUrl}
-                  download="PEVLUNO_2_Free_AI_Marketing_Workflows_for_HVAC_Companies.pdf"
+                  download={FREE_OFFER_PDF_FILENAME}
                   variant="outline"
                   size="lg"
                 >
