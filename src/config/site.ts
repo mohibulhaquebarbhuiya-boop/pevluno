@@ -31,7 +31,8 @@ export const siteConfig = {
       process.env.NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL?.trim() ||
       "/downloads/pevluno-2-free-ai-marketing-workflows-hvac.pdf",
     PAID_HVAC_WORKFLOWS_URL:
-      process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() || "",
+      process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() ||
+      "https://www.paypal.com/ncp/payment/X4Y8KN8JQTTVC",
     CHECKUP_URL: process.env.NEXT_PUBLIC_CHECKUP_URL?.trim() || "",
   } satisfies Record<ActionDestinationKey, string>,
   navItems: [
