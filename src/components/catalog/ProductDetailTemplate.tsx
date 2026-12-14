@@ -226,6 +226,7 @@ export function ProductDetailTemplate({
               ctaLabel={product.ctaLabel}
               priceLabel={product.priceLabel}
               placeholderNote={product.placeholderDestinationNote}
+              actionHeading={product.accessSectionTitle}
               secondaryHref={`/categories/${product.categorySlug}`}
               secondaryLabel={`All ${product.categoryName} Resources`}
             />

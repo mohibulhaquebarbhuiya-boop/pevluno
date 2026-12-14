@@ -77,6 +77,9 @@ export interface CatalogCategory {
   summary: string;
   overview: string;
   status: "Active" | "Coming Soon";
+  badgeLabel?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
   icon: LucideIcon;
   plannedTracks: string[];
   services?: CategoryServiceOffering[];
@@ -122,6 +125,7 @@ export interface CatalogProduct {
   contentModules: ProductContentModule[];
   ctaLabel: string;
   ctaDescription: string;
+  accessSectionTitle?: string;
   actionDestinationKey: ActionDestinationKey;
   placeholderDestinationNote: string;
   faqs: ProductFaqItem[];
@@ -346,7 +350,10 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
       "Reusable campaign structures, prompt systems, and marketing workflow packs.",
     overview:
       "Upcoming cross-industry AI marketing frameworks, prompt libraries, and structured communication workflows.",
-    status: "Coming Soon",
+    status: "Active",
+    badgeLabel: "Active",
+    ctaLabel: "Explore AI Workflows",
+    ctaHref: "/categories/digital-products#active-digital-products",
     icon: Megaphone,
     plannedTracks: [
       "Multi-channel campaign briefing and copy templates",
@@ -679,6 +686,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     ctaLabel: "Get 15 Workflows — $9",
     ctaDescription:
       "One-time $9 digital product. Payment is securely processed via PayPal.",
+    accessSectionTitle: "Get Your 15 HVAC AI Workflows",
     actionDestinationKey: "PAID_HVAC_WORKFLOWS_URL",
     placeholderDestinationNote:
       "PayPal Checkout Link ($9 One-Time): Configure NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL (or PAID_HVAC_WORKFLOWS_URL in src/config/site.ts) to connect the PayPal checkout URL.",

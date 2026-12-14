@@ -21,7 +21,7 @@ export interface CategoryCardProps {
  */
 export function CategoryCard({ category, productCount = 0 }: CategoryCardProps) {
   const isActive = category.status === "Active";
-  const href = `/categories/${category.slug}`;
+  const href = category.ctaHref ?? `/categories/${category.slug}`;
   const serviceCount = category.services?.length ?? 0;
   const productGroupCount = category.productGroups?.length ?? 0;
   const activeCount =
@@ -30,13 +30,18 @@ export function CategoryCard({ category, productCount = 0 }: CategoryCardProps) 
       : productGroupCount > 0
         ? productGroupCount
         : productCount;
-  const badgeLabel = !isActive
-    ? category.status
-    : serviceCount > 0
-      ? `${activeCount} ${activeCount === 1 ? "Service" : "Services"} Active`
-      : productGroupCount > 0
-        ? `${activeCount} ${activeCount === 1 ? "Product Group" : "Product Groups"}`
-        : `${activeCount} ${activeCount === 1 ? "Product" : "Products"} Active`;
+  const badgeLabel =
+    category.badgeLabel ??
+    (!isActive
+      ? category.status
+      : serviceCount > 0
+        ? `${activeCount} ${activeCount === 1 ? "Service" : "Services"} Active`
+        : productGroupCount > 0
+          ? `${activeCount} ${activeCount === 1 ? "Product Group" : "Product Groups"}`
+          : `${activeCount} ${activeCount === 1 ? "Product" : "Products"} Active`);
+  const footerCtaLabel =
+    category.ctaLabel ??
+    (isActive ? `Explore ${category.name}` : "View planned scope");
 
   return (
     <Link href={href} className="group block h-full rounded-[var(--radius-lg)]">
@@ -65,7 +70,7 @@ export function CategoryCard({ category, productCount = 0 }: CategoryCardProps) 
 
         <CardFooter className="mt-5 flex items-center justify-between pt-3">
           <span className="text-xs font-semibold text-[#2563EB]">
-            {isActive ? `Explore ${category.name}` : "View planned scope"}
+            {footerCtaLabel}
           </span>
           <ArrowRight
             className="h-4 w-4 text-[#2563EB] transition-transform duration-200 group-hover:translate-x-0.5"

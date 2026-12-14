@@ -12,6 +12,7 @@ export interface ConfigurableActionBlockProps {
   ctaLabel: string;
   priceLabel: string;
   placeholderNote: string;
+  actionHeading?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
 }
@@ -27,6 +28,7 @@ export function ConfigurableActionBlock({
   ctaLabel,
   priceLabel,
   placeholderNote,
+  actionHeading,
   secondaryHref,
   secondaryLabel,
 }: ConfigurableActionBlockProps) {
@@ -35,19 +37,25 @@ export function ConfigurableActionBlock({
 
   return (
     <div className="rounded-[var(--radius-lg)] border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-[var(--shadow-sm)] sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
-        <div>
-          <Badge variant={destinationUrl ? "accent" : "neutral"}>
-            {destinationUrl ? "External Access Ready" : "Destination Placeholder"}
-          </Badge>
-          <h3 className="mt-2 text-lg font-bold text-[#0F172A]">
-            Access &amp; Delivery Destination
-          </h3>
+      {actionHeading ? (
+        <h3 className="text-lg font-bold text-[#0F172A] sm:text-xl">
+          {actionHeading}
+        </h3>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+          <div>
+            <Badge variant={destinationUrl ? "accent" : "neutral"}>
+              {destinationUrl ? "External Access Ready" : "Destination Placeholder"}
+            </Badge>
+            <h3 className="mt-2 text-lg font-bold text-[#0F172A]">
+              Access &amp; Delivery Destination
+            </h3>
+          </div>
+          <span className="text-2xl font-extrabold tracking-[-0.02em] text-[#0F172A]">
+            {priceLabel}
+          </span>
         </div>
-        <span className="text-2xl font-extrabold tracking-[-0.02em] text-[#0F172A]">
-          {priceLabel}
-        </span>
-      </div>
+      )}
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         {destinationUrl ? (
