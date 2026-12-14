@@ -678,10 +678,10 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     ],
     ctaLabel: "Get 15 Workflows — $9",
     ctaDescription:
-      "One-time $9 digital product. No automated checkout is active on this site; connect an external purchase link when ready to publish.",
+      "One-time $9 digital product. Payment is securely processed via PayPal.",
     actionDestinationKey: "PAID_HVAC_WORKFLOWS_URL",
     placeholderDestinationNote:
-      "Purchase Destination Placeholder ($9 One-Time): Configure NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL (or PAID_HVAC_WORKFLOWS_URL in src/config/site.ts) to connect your external digital checkout link.",
+      "PayPal Checkout Link ($9 One-Time): Configure NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL (or PAID_HVAC_WORKFLOWS_URL in src/config/site.ts) to connect the PayPal checkout URL.",
     faqs: [
       {
         id: "paid-cost",
@@ -699,9 +699,9 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
       },
       {
         id: "paid-checkout-status",
-        question: "How is purchase and digital delivery handled?",
+        question: "How is purchase handled?",
         answer:
-          "No payment gateway is built into this website. When an external checkout/delivery link is configured in src/config/site.ts, the primary CTA routes directly to that destination.",
+          "Payment is securely processed via PayPal when you click the purchase button above. No payment details are collected or stored on this website.",
       },
     ],
     featured: true,
