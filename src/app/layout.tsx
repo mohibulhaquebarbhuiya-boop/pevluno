@@ -29,6 +29,11 @@ export const metadata: Metadata = {
     title: brandConfig.defaultTitle,
     description: brandConfig.description,
   },
+  verification: {
+    other: {
+      "p:domain_verify": "f0003cc24a2e391c9a55140a60bea897",
+    },
+  },
 };
 
 export default function RootLayout({
