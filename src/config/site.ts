@@ -29,11 +29,13 @@ export const siteConfig = {
   actionDestinations: {
     FREE_HVAC_WORKFLOWS_URL:
       process.env.NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL?.trim() ||
-      "/downloads/pevluno-2-free-ai-marketing-workflows-hvac.pdf",
+      "https://docs.google.com/forms/d/e/1FAIpQLSf_hs9R2u6W5QswYftBdyPyoLVVRexzk59PMCGHnvWMRm70kw/viewform?usp=header",
     PAID_HVAC_WORKFLOWS_URL:
       process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() ||
       "https://www.paypal.com/ncp/payment/X4Y8KN8JQTTVC",
-    CHECKUP_URL: process.env.NEXT_PUBLIC_CHECKUP_URL?.trim() || "",
+    CHECKUP_URL:
+      process.env.NEXT_PUBLIC_CHECKUP_URL?.trim() ||
+      "https://docs.google.com/forms/d/e/1FAIpQLSeKIKjgN5kUk1LPMueJkUPsUzkv9BcYf7oNnjWdCj5iuyyl-w/viewform?usp=header",
   } satisfies Record<ActionDestinationKey, string>,
   navItems: [
     { label: "Products", href: "/products" },

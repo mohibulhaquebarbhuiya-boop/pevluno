@@ -24,7 +24,6 @@ import { IconBox } from "@/components/ui/IconBox";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { getActionDestinationUrl } from "@/config/site";
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -58,8 +57,7 @@ export default function FreeAiMarketingWorkflowsHvacPage() {
     notFound();
   }
 
-  const pdfUrl =
-    getActionDestinationUrl(product.actionDestinationKey) || FREE_OFFER_PDF_PATH;
+  const pdfUrl = FREE_OFFER_PDF_PATH;
   const relatedProducts = getRelatedProducts(product.id, product.categorySlug);
 
   return (
