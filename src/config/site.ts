@@ -87,6 +87,12 @@ export const siteConfig = {
       ],
     },
   ] satisfies FooterColumn[],
+  legalLinks: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Service", href: "/terms-of-service" },
+    { label: "Earnings Disclaimer", href: "/earnings-disclaimer" },
+    { label: "Affiliate Disclosure", href: "/affiliate-disclosure" },
+  ] satisfies NavItem[],
 };
 
 export function getActionDestinationUrl(key: ActionDestinationKey): string {

@@ -53,9 +53,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#FFFFFF]/12 pt-8 text-xs text-[#FFFFFF]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>{brandConfig.name} — {brandConfig.tagline}</p>
-          <p>{brandConfig.footerSystemLabel} &bull; {brandConfig.footerArchitectureLabel}</p>
+        <div className="mt-12 flex flex-col gap-4 border-t border-[#FFFFFF]/12 pt-8 text-xs text-[#FFFFFF]/60">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>{brandConfig.name} — {brandConfig.tagline}</p>
+            <p>{brandConfig.footerSystemLabel} &bull; {brandConfig.footerArchitectureLabel}</p>
+          </div>
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          >
+            {siteConfig.legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-xs text-[#FFFFFF]/70 transition-colors duration-200 hover:text-[#FFFFFF]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </Container>
     </footer>

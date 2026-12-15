@@ -34,6 +34,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/terms-of-service`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/earnings-disclaimer`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/affiliate-disclosure`,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = CATALOG_CATEGORIES.map(
