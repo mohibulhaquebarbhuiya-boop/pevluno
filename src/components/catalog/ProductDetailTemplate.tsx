@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ConfigurableActionBlock } from "@/components/catalog/ConfigurableActionBlock";
-import { SystemeInlineForm } from "@/components/catalog/SystemeInlineForm";
+import { FreeWorkflowsActionBlock } from "@/components/catalog/FreeWorkflowsActionBlock";
 
 export interface ProductDetailTemplateProps {
   product: CatalogProduct;
@@ -223,7 +223,12 @@ export function ProductDetailTemplate({
           />
           <div className="mt-8">
             {product.id === "free-hvac-workflows" ? (
-              <SystemeInlineForm />
+              <FreeWorkflowsActionBlock
+                ctaLabel={product.ctaLabel}
+                priceLabel={product.priceLabel}
+                secondaryHref={`/categories/${product.categorySlug}`}
+                secondaryLabel={`All ${product.categoryName} Resources`}
+              />
             ) : product.actionDestinationKey ? (
               <ConfigurableActionBlock
                 destinationKey={product.actionDestinationKey}
