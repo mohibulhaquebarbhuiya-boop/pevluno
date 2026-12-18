@@ -221,17 +221,20 @@ export function ProductDetailTemplate({
             title={product.ctaLabel}
             description={product.ctaDescription}
           />
-          <div className="mt-8 space-y-6">
-            {product.id === "free-hvac-workflows" ? <SystemeInlineForm /> : null}
-            <ConfigurableActionBlock
-              destinationKey={product.actionDestinationKey}
-              ctaLabel={product.ctaLabel}
-              priceLabel={product.priceLabel}
-              placeholderNote={product.placeholderDestinationNote}
-              actionHeading={product.accessSectionTitle}
-              secondaryHref={`/categories/${product.categorySlug}`}
-              secondaryLabel={`All ${product.categoryName} Resources`}
-            />
+          <div className="mt-8">
+            {product.id === "free-hvac-workflows" ? (
+              <SystemeInlineForm />
+            ) : product.actionDestinationKey ? (
+              <ConfigurableActionBlock
+                destinationKey={product.actionDestinationKey}
+                ctaLabel={product.ctaLabel}
+                priceLabel={product.priceLabel}
+                placeholderNote={product.placeholderDestinationNote ?? ""}
+                actionHeading={product.accessSectionTitle}
+                secondaryHref={`/categories/${product.categorySlug}`}
+                secondaryLabel={`All ${product.categoryName} Resources`}
+              />
+            ) : null}
           </div>
         </Container>
       </Section>

@@ -126,8 +126,8 @@ export interface CatalogProduct {
   ctaLabel: string;
   ctaDescription: string;
   accessSectionTitle?: string;
-  actionDestinationKey: ActionDestinationKey;
-  placeholderDestinationNote: string;
+  actionDestinationKey?: ActionDestinationKey;
+  placeholderDestinationNote?: string;
   faqs: ProductFaqItem[];
   featured: boolean;
 }
@@ -578,9 +578,6 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     ctaLabel: "Access Free Workflows",
     ctaDescription:
       "Retrieve the two-workflow starter resource for your HVAC team once the external delivery destination is connected.",
-    actionDestinationKey: "FREE_HVAC_WORKFLOWS_URL",
-    placeholderDestinationNote:
-      "Access Destination Placeholder: Configure NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL (or FREE_HVAC_WORKFLOWS_URL in src/config/site.ts) to connect your live digital download or delivery link.",
     faqs: [
       {
         id: "free-contents",

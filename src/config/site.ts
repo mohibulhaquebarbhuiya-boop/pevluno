@@ -11,7 +11,6 @@ export interface FooterColumn {
 }
 
 export type ActionDestinationKey =
-  | "FREE_HVAC_WORKFLOWS_URL"
   | "PAID_HVAC_WORKFLOWS_URL"
   | "CHECKUP_URL";
 
@@ -27,9 +26,6 @@ export const siteConfig = {
   description: brandConfig.description,
   siteUrl: brandConfig.siteUrl,
   actionDestinations: {
-    FREE_HVAC_WORKFLOWS_URL:
-      process.env.NEXT_PUBLIC_FREE_HVAC_WORKFLOWS_URL?.trim() ||
-      "https://docs.google.com/forms/d/e/1FAIpQLSf_hs9R2u6W5QswYftBdyPyoLVVRexzk59PMCGHnvWMRm70kw/viewform?usp=header",
     PAID_HVAC_WORKFLOWS_URL:
       process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() ||
       "https://www.paypal.com/ncp/payment/X4Y8KN8JQTTVC",
