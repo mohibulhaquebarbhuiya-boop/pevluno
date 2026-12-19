@@ -32,7 +32,7 @@ export function FreeWorkflowsActionBlock({
           <div>
             <Badge variant="accent">Free Resource</Badge>
             <h3 className="mt-2 text-lg font-bold text-[#0F172A]">
-              Access &amp; Delivery Destination
+              Get Instant Access
             </h3>
           </div>
           <span className="text-2xl font-extrabold tracking-[-0.02em] text-[#0F172A]">

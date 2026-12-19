@@ -577,7 +577,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     ],
     ctaLabel: "Access Free Workflows",
     ctaDescription:
-      "Retrieve the two-workflow starter resource for your HVAC team once the external delivery destination is connected.",
+      "Enter your email address and get instant access to your free AI marketing workflows.",
     faqs: [
       {
         id: "free-contents",
@@ -596,7 +596,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
         id: "free-access-status",
         question: "How do I access the free workflows right now?",
         answer:
-          "This page uses a configurable destination slot in src/config/site.ts. Once the live delivery link is configured, the access button routes directly to that destination.",
+          "Enter your email address and you'll get instant access to the two free AI marketing workflows.",
       },
     ],
     featured: true,
