@@ -789,7 +789,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     ],
     ctaLabel: "Request Your Free Checkup",
     ctaDescription:
-      "Request the complimentary Website & Online Marketing Checkup once the external intake destination is connected.",
+      "We'll review your website and email you a short list of practical improvements. No obligation.",
     actionDestinationKey: "CHECKUP_URL",
     placeholderDestinationNote:
       "Checkup Request Destination Placeholder: Configure NEXT_PUBLIC_CHECKUP_URL (or CHECKUP_URL in src/config/site.ts) to connect your live intake or scheduling link.",
@@ -810,7 +810,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
         id: "checkup-access",
         question: "How do I submit a checkup request?",
         answer:
-          "This page uses a configurable destination slot (CHECKUP_URL) in src/config/site.ts. Once the live intake link is connected, the request button routes directly to that destination.",
+          "Click 'Request Your Free Checkup' and fill in a short form with your email address and website URL. We'll review your site and send you a short list of practical improvements by email.",
       },
     ],
     featured: false,

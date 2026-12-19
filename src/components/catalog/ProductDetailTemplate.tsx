@@ -1,4 +1,5 @@
-import { ArrowRight, Check, CheckCircle2, Layers, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, CheckCircle2, Layers, ShieldCheck, Users } from "lucide-react";
 import type { CatalogProduct } from "@/data/catalog";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -16,6 +17,12 @@ export interface ProductDetailTemplateProps {
   relatedProducts: CatalogProduct[];
 }
 
+const CHECKUP_SAMPLE_ITEMS = [
+  "Website clarity: Make the main service and primary call-to-action easier to understand.",
+  "Mobile experience: Improve spacing, readability, and button visibility on smaller screens.",
+  "Local conversion: Make phone, contact, and location information easier for visitors to find.",
+] as const;
+
 /**
  * Reusable Phase 2 product detail template supporting Digital Products,
  * Software & SaaS, and Digital Services without page-specific visual drift.
@@ -25,6 +32,7 @@ export function ProductDetailTemplate({
   relatedProducts,
 }: ProductDetailTemplateProps) {
   const isFree = product.priceType === "Free";
+  const isCheckup = product.id === "free-website-marketing-checkup";
 
   return (
     <>
@@ -43,10 +51,16 @@ export function ProductDetailTemplate({
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <div className="mb-5 flex flex-wrap items-center gap-2">
-                <Badge variant="primary">{product.pillarLabel}</Badge>
+                {!isCheckup ? (
+                  <Badge variant="primary">{product.pillarLabel}</Badge>
+                ) : null}
                 <Badge variant="neutral">{product.categoryName}</Badge>
                 <Badge variant={isFree ? "accent" : "navy"}>
-                  {isFree ? "Free Resource" : `Price: ${product.priceLabel}`}
+                  {isCheckup
+                    ? "Free Service"
+                    : isFree
+                      ? "Free Resource"
+                      : `Price: ${product.priceLabel}`}
                 </Badge>
               </div>
 
@@ -123,7 +137,11 @@ export function ProductDetailTemplate({
           <SectionHeader
             eyebrow="Who It Is For"
             title={`Designed for ${product.categoryName} Teams & Operators`}
-            description="Built in plain American English so owners, office managers, and team members can apply the material directly."
+            description={
+              isCheckup
+                ? "Written in plain American English, with clear next steps you can act on."
+                : "Built in plain American English so owners, office managers, and team members can apply the material directly."
+            }
           />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -146,7 +164,7 @@ export function ProductDetailTemplate({
       <Section surface="white">
         <Container>
           <SectionHeader
-            eyebrow="Contents & Structure"
+            eyebrow={isCheckup ? "What We Review" : "Contents & Structure"}
             title={product.contentsTitle}
             description={product.contentsSubtitle}
           />
@@ -210,6 +228,39 @@ export function ProductDetailTemplate({
               </Card>
             ))}
           </div>
+
+          {isCheckup ? (
+            <Card tone="soft" className="mt-10">
+              <div className="max-w-3xl">
+                <h3 className="text-lg font-bold text-[#0F172A] sm:text-xl">
+                  Sample Checkup
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+                  Here&rsquo;s an example of the kind of practical feedback you
+                  may receive:
+                </p>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {CHECKUP_SAMPLE_ITEMS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0F172A]"
+                    >
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                  This is an example only. Your actual checkup will be based on
+                  your website.
+                </p>
+              </div>
+            </Card>
+          ) : null}
         </Container>
       </Section>
 
@@ -241,6 +292,51 @@ export function ProductDetailTemplate({
               />
             ) : null}
           </div>
+
+          {isCheckup ? (
+            <p className="mt-4 text-xs leading-relaxed text-[#475569] sm:text-sm">
+              Privacy: We collect your email address and website URL only to
+              review your website and send your checkup results. Your information
+              will not be used for unrelated marketing. See our{" "}
+              <Link
+                href="/privacy-policy"
+                className="font-medium text-[#2563EB] underline-offset-2 transition-colors duration-150 hover:text-[#1D4ED8] hover:underline"
+              >
+                Privacy Policy
+              </Link>{" "}
+              for more details.
+            </p>
+          ) : null}
+
+          {isCheckup ? (
+            <Card tone="white" padding="compact" className="mt-6">
+              <div className="flex items-start gap-4">
+                <IconBox icon={ShieldCheck} variant="primary" size="md" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2563EB]">
+                    Reviewed By
+                  </p>
+                  <h3 className="mt-1 text-base font-bold text-[#0F172A] sm:text-lg">
+                    PEVLUNO Review Team
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    We review websites and online marketing basics with a
+                    practical focus on clear, actionable improvements for small
+                    businesses.
+                  </p>
+                  <p className="mt-2.5 text-sm font-medium text-[#0F172A]">
+                    Contact:{" "}
+                    <a
+                      href="mailto:hello@pevluno.com"
+                      className="text-[#2563EB] transition-colors duration-150 hover:text-[#1D4ED8] hover:underline"
+                    >
+                      hello@pevluno.com
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </Card>
+          ) : null}
         </Container>
       </Section>
 

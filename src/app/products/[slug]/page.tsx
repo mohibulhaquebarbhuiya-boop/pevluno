@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductDetailTemplate } from "@/components/catalog/ProductDetailTemplate";
+import { brandConfig } from "@/config/brand";
 import {
   CATALOG_PRODUCTS,
   getProductBySlug,
@@ -47,6 +48,16 @@ export async function generateMetadata({
       description: product.shortDescription,
       url: `/products/${product.slug}`,
     },
+    ...(product.slug === "free-website-and-online-marketing-checkup"
+      ? {
+          twitter: {
+            card: "summary_large_image" as const,
+            title: brandConfig.defaultTitle,
+            description:
+              "Get a free website and online marketing checkup from PEVLUNO. We'll review your website and email you a short list of practical improvements.",
+          },
+        }
+      : {}),
   };
 }
 
@@ -59,6 +70,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const relatedProducts = getRelatedProducts(product.id, product.categorySlug);
+  const isCheckup =
+    product.slug === "free-website-and-online-marketing-checkup";
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
@@ -69,7 +82,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           relatedProducts={relatedProducts}
         />
       </main>
-      <Footer />
+      <Footer
+        copyrightText={isCheckup ? "©2026 PEVLUNO" : undefined}
+        excludeLegalHrefs={
+          isCheckup
+            ? ["/earnings-disclaimer", "/affiliate-disclosure"]
+            : undefined
+        }
+      />
     </div>
   );
 }
