@@ -14,6 +14,7 @@ export interface PillarItem {
   id: string;
   title: string;
   tag: string;
+  status: "Available Now" | "Coming Soon";
   description: string;
   highlights: string[];
   icon: LucideIcon;
@@ -51,12 +52,13 @@ export const offeringPillars: PillarItem[] = [
     id: "digital-products",
     title: "Digital Products",
     tag: "Templates & Toolkits",
+    status: "Available Now",
     description:
-      "Structured templates, operational playbooks, SOP kits, and workflow packs built for practical day-to-day business execution.",
+      "Structured workflow packs, operational playbooks, and digital resources built for practical day-to-day business execution—starting with active HVAC AI workflows.",
     highlights: [
-      "Ready-to-customize operational templates",
-      "Repeatable checklists and SOP frameworks",
-      "Structured prompt and workflow packs",
+      "HVAC AI marketing workflow packs (Available Now)",
+      "Repeatable checklists and SOP frameworks (Coming Soon)",
+      "Cross-industry template & prompt packs (Coming Soon)",
     ],
     icon: FileText,
     accentTone: "primary",
@@ -65,12 +67,13 @@ export const offeringPillars: PillarItem[] = [
     id: "software-saas",
     title: "Software & SaaS",
     tag: "Cloud Applications",
+    status: "Coming Soon",
     description:
-      "Focused web software and lightweight SaaS tools designed to simplify scheduling, intake, tracking, and routine team workflows.",
+      "Focused web software and lightweight SaaS tools planned to simplify scheduling, intake, tracking, and routine team workflows.",
     highlights: [
-      "Clean browser-based interfaces",
-      "Purpose-built operational utilities",
-      "Modular tools that fit existing stacks",
+      "Clean browser-based interfaces (Coming Soon)",
+      "Purpose-built operational utilities (Coming Soon)",
+      "Modular tools that fit existing stacks (Coming Soon)",
     ],
     icon: Layers,
     accentTone: "accent",
@@ -78,13 +81,14 @@ export const offeringPillars: PillarItem[] = [
   {
     id: "digital-services",
     title: "Digital Services",
-    tag: "Implementation & Setup",
+    tag: "Web Design & Support",
+    status: "Available Now",
     description:
-      "Hands-on digital implementation, workflow configuration, automation setup, and tailored system support for growing teams.",
+      "Hands-on Website & Web Design services, complimentary website checkups, and practical implementation & setup support for small businesses.",
     highlights: [
-      "Workflow and system configuration",
-      "Custom automation and integration setup",
-      "Practical onboarding documentation",
+      "Free Website & Online Marketing Checkup (Available Now)",
+      "Website & Web Design services (Available Now)",
+      "Implementation & setup guidance (Available Now)",
     ],
     icon: Wrench,
     accentTone: "navy",
@@ -164,13 +168,13 @@ export const homepagePillars: HomepagePillarItem[] = [
     id: "implementation-setup",
     title: "Implementation & Setup",
     tag: "Digital Services",
-    status: "Coming Soon",
+    status: "Available Now",
     description:
-      "Website setup is available through our Web Design services today, while standalone workflow configuration and automation setup expand next.",
+      "Hands-on website setup, complimentary checkup reviews, and practical implementation support to put digital tools to work for your business.",
     highlights: [
-      "Website setup & launch support (Available with Web Design)",
-      "Custom workflow configuration (Coming Soon)",
-      "Ongoing onboarding packages (Coming Soon)",
+      "Website setup & launch support (Available Now)",
+      "Free checkup guidance & fixes (Available Now)",
+      "Extended custom automation packages (Coming Soon)",
     ],
     icon: Wrench,
     accentTone: "navy",
@@ -180,14 +184,14 @@ export const homepagePillars: HomepagePillarItem[] = [
   {
     id: "industry-niches",
     title: "Industry Niches",
-    tag: "Multi-Niche Rollout",
-    status: "Coming Soon",
+    tag: "HVAC Active • More Coming",
+    status: "Available Now",
     description:
-      "HVAC AI workflow packs are available today; dedicated niche workflow collections for additional local industries are coming soon.",
+      "HVAC is our active industry niche today, while Dental, Plumbing, Roofing, Cleaning, Real Estate, and other local verticals are Coming Soon.",
     highlights: [
       "HVAC AI Marketing Workflows (Available Now)",
-      "Dental, Plumbing & Roofing packs (Coming Soon)",
-      "Cleaning, Real Estate & local trades (Coming Soon)",
+      "Dental, Plumbing & Roofing (Coming Soon)",
+      "Cleaning, Real Estate & Local Services (Coming Soon)",
     ],
     icon: Building2,
     accentTone: "navy",
@@ -230,20 +234,20 @@ export const benefitItems: BenefitItem[] = [
 export const processSteps: ProcessStep[] = [
   {
     stepNumber: "01",
-    title: "Start With a Checkup or Service",
+    title: "Choose Your Category & Format",
     description:
-      "Request a complimentary Website & Online Marketing Checkup, explore Website & Web Design services, or start with our active AI marketing workflows.",
+      "Start with a Free Website Checkup, explore Web Design services, or pick an active digital workflow pack tailored to your business needs.",
   },
   {
     stepNumber: "02",
-    title: "Get Clear Recommendations",
+    title: "Configure Your Workflow",
     description:
-      "Receive practical, plain-English feedback on your website and online visibility—or review tailored project scope for a new or redesigned site.",
+      "Apply plain-English checkup recommendations, align your website setup around clear customer inquiries, or adapt AI workflows to your business.",
   },
   {
     stepNumber: "03",
-    title: "Implement & Grow Steadily",
+    title: "Expand as Operations Grow",
     description:
-      "Apply actionable improvements, launch a clean mobile-friendly website, and add digital workflow tools as your business grows.",
+      "Add additional workflow packs, website updates, and upcoming tools from the same PEVLUNO platform as your business evolves.",
   },
 ];

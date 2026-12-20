@@ -349,7 +349,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     summary:
       "Reusable campaign structures, prompt systems, and marketing workflow packs.",
     overview:
-      "Upcoming cross-industry AI marketing frameworks, prompt libraries, and structured communication workflows.",
+      "Active AI marketing workflows starting with HVAC resources, with additional cross-industry frameworks and prompt libraries expanding over time.",
     status: "Active",
     badgeLabel: "Active",
     ctaLabel: "Explore AI Workflows",
@@ -834,12 +834,12 @@ export const UPCOMING_PILLAR_PREVIEWS: UpcomingPillarPreview[] = [
   },
   {
     id: "upcoming-digital-services",
-    title: "Workflow Setup & Implementation Services",
+    title: "Extended Automation & Custom Implementation",
     pillar: "digital-services",
     pillarLabel: "Digital Services",
     status: "Coming Soon",
     description:
-      "Hands-on digital configuration and onboarding services aligned with the platform's workflow architecture.",
+      "Expanded ongoing workflow automation and multi-system technical setup packages planned alongside our active Web Design and Checkup services.",
     plannedScope: [
       "Digital product and template customization",
       "Workflow configuration and documentation setup",

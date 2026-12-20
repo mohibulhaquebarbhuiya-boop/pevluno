@@ -91,7 +91,16 @@ export default function OfferingsPage() {
                         variant={pillar.accentTone}
                         size="md"
                       />
-                      <Badge variant="neutral">{pillar.tag}</Badge>
+                      <div className="flex flex-wrap items-center justify-end gap-1.5">
+                        <Badge variant="neutral">{pillar.tag}</Badge>
+                        <Badge
+                          variant={
+                            pillar.status === "Coming Soon" ? "neutral" : "accent"
+                          }
+                        >
+                          {pillar.status}
+                        </Badge>
+                      </div>
                     </div>
                     <CardTitle className="mt-3 text-[#0F172A]">
                       {pillar.title}
