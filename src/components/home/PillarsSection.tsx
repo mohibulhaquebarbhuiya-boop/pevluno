@@ -15,12 +15,12 @@ import { homepagePillars } from "@/data/homepage";
 
 export function PillarsSection() {
   return (
-    <Section id="offerings" surface="soft" bordered>
+    <Section id="pillars" surface="white">
       <Container>
         <SectionHeader
           eyebrow="Platform Architecture"
-          title="Six Main Pillars Built Under One System"
-          description="Explore our full digital-business platform across digital products, upcoming SaaS software, dedicated website & web design services, digital marketing, implementation & setup, and industry niches."
+          title="Six Core Pillars — Active & Upcoming"
+          description="Our platform spans six pillars designed for small businesses. Active areas are clearly marked Available Now, while upcoming software, templates, and new industry tracks are labeled Coming Soon."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

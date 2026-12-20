@@ -11,25 +11,29 @@ export function FinalCtaSection() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-[600px]">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#14B8A6]">
-                Unified Platform Foundation
+                Get Started With PEVLUNO
               </p>
               <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#FFFFFF] sm:text-[2.125rem]">
-                Explore Digital Products, Software, Web Design &amp; Services
+                Ready to Improve Your Online Presence?
               </h2>
               <p className="mt-4 text-base leading-[1.65] text-[#FFFFFF]/80">
-                Start with active HVAC workflows, our complimentary website &amp;
-                marketing checkup, or Website &amp; Web Design services while upcoming
-                software and industry tracks roll out.
+                Start with a complimentary Website &amp; Online Marketing Checkup
+                to get practical, actionable feedback, or contact us to discuss a
+                website project for your business.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:shrink-0">
-              <Button href="/products" variant="primary" size="lg">
-                Explore Catalog
+              <Button
+                href="/products/free-website-and-online-marketing-checkup"
+                variant="primary"
+                size="lg"
+              >
+                Get Your Free Checkup
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Button>
-              <Button href="/categories" variant="outline-dark" size="lg">
-                Browse Categories
+              <Button href="/contact" variant="outline-dark" size="lg">
+                Contact PEVLUNO
               </Button>
             </div>
           </div>

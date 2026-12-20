@@ -723,24 +723,24 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     priceLabel: "Free",
     priceType: "Free",
     shortDescription:
-      "A complimentary review of your website and online presence to identify practical presentation, mobile usability, visibility, and conversion improvements.",
+      "Find out what may be holding your website and online presence back. Get a practical review of your website, visibility, user experience, and basic online marketing setup.",
     fullDescription:
-      "A complimentary website and online marketing review for HVAC and local service businesses. Focuses on practical improvements across website presentation, mobile experience, basic online visibility, local marketing presence, conversion opportunities, and common digital marketing friction points.",
+      "Find out what may be holding your website and online presence back. Get a practical review of your website, visibility, user experience, and basic online marketing setup—available for small businesses across multiple industries.",
     whoItIsFor: [
       {
-        title: "HVAC Owners & Operators",
+        title: "Small & Local Business Owners",
         description:
-          "Businesses wanting an honest, practical review of how their current website and local presence look to prospective customers.",
+          "Owners across service and local industries wanting an honest, practical review of how their website and online presence look to prospective customers.",
       },
       {
         title: "Teams Updating Their Website",
         description:
-          "Service companies preparing to improve service clarity, mobile tap-to-call usability, or inquiry conversion paths.",
+          "Businesses preparing to improve service clarity, mobile tap-to-call usability, or inquiry conversion paths.",
       },
       {
         title: "In-House Office & Marketing Staff",
         description:
-          "Teams looking for a prioritized list of straightforward usability and local visibility adjustments.",
+          "Teams looking for a prioritized list of straightforward usability, visibility, and conversion adjustments.",
       },
     ],
     whatsIncludedSummary: [
@@ -787,7 +787,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
         ],
       },
     ],
-    ctaLabel: "Request Your Free Checkup",
+    ctaLabel: "Get Your Free Checkup",
     ctaDescription:
       "We'll review your website and email you a short list of practical improvements. No obligation.",
     actionDestinationKey: "CHECKUP_URL",
@@ -810,7 +810,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
         id: "checkup-access",
         question: "How do I submit a checkup request?",
         answer:
-          "Click 'Request Your Free Checkup' and fill in a short form with your email address and website URL. We'll review your site and send you a short list of practical improvements by email.",
+          "Click 'Get Your Free Checkup' and fill in a short form with your email address and website URL. We'll review your site and send you a short list of practical improvements by email.",
       },
     ],
     featured: false,

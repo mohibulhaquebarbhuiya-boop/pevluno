@@ -25,6 +25,9 @@ export const siteConfig = {
   tagline: brandConfig.tagline,
   description: brandConfig.description,
   siteUrl: brandConfig.siteUrl,
+  contact: {
+    email: "hello@pevluno.com",
+  },
   actionDestinations: {
     PAID_HVAC_WORKFLOWS_URL:
       process.env.NEXT_PUBLIC_PAID_HVAC_WORKFLOWS_URL?.trim() ||
@@ -34,14 +37,16 @@ export const siteConfig = {
       "https://docs.google.com/forms/d/e/1FAIpQLSeKIKjgN5kUk1LPMueJkUPsUzkv9BcYf7oNnjWdCj5iuyyl-w/viewform?usp=header",
   } satisfies Record<ActionDestinationKey, string>,
   navItems: [
+    { label: "Home", href: "/" },
+    { label: "Web Design", href: "/categories/website-web-design" },
+    { label: "Free Checkup", href: "/products/free-website-and-online-marketing-checkup" },
     { label: "Products", href: "/products" },
-    { label: "Categories", href: "/categories" },
-    { label: "Offerings", href: "/offerings" },
-    { label: "How It Works", href: "/#how-it-works" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   primaryCta: {
-    label: "Explore Catalog",
-    href: "/products",
+    label: "Get Free Checkup",
+    href: "/products/free-website-and-online-marketing-checkup",
   },
   footerColumns: [
     {
@@ -75,9 +80,11 @@ export const siteConfig = {
       ],
     },
     {
-      heading: "Overview",
+      heading: "Company & Overview",
       links: [
-        { label: "Why These Resources", href: "/#why-us" },
+        { label: "About PEVLUNO", href: "/about" },
+        { label: "Contact Us", href: "/contact" },
+        { label: "Why PEVLUNO", href: "/#why-us" },
         { label: "How It Works", href: "/#how-it-works" },
         { label: "Get Started", href: "/#get-started" },
       ],

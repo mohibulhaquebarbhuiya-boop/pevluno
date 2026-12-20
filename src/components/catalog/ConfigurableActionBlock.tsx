@@ -45,7 +45,7 @@ export function ConfigurableActionBlock({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
           <div>
             <Badge variant={destinationUrl ? "accent" : "neutral"}>
-              {destinationUrl ? "Request Your Free Checkup" : "Destination Placeholder"}
+              {destinationUrl ? "Free Website Checkup" : "Destination Placeholder"}
             </Badge>
             <h3 className="mt-2 text-lg font-bold text-[#0F172A]">
               How You&rsquo;ll Receive It

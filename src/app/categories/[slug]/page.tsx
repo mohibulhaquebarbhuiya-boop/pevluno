@@ -25,6 +25,53 @@ import {
   getProductsByPillar,
 } from "@/data/catalog";
 
+const WEB_DESIGN_SERVICE_SCOPE = [
+  "Professional business websites",
+  "Mobile-responsive design",
+  "Contact and enquiry forms",
+  "WhatsApp/Call integration",
+  "Google Maps integration",
+  "Service and product pages",
+  "Basic SEO-friendly structure",
+  "Website setup and implementation",
+] as const;
+
+interface WebsiteExampleItem {
+  id: string;
+  title: string;
+  industry: string;
+  description: string;
+  demoUrl?: string;
+}
+
+/**
+ * Structured placeholder slots ready to populate with real demo URLs and screenshots
+ * as verified client-safe or internal demo sites are published.
+ */
+const WEBSITE_EXAMPLES: readonly WebsiteExampleItem[] = [
+  {
+    id: "example-local-service",
+    title: "Local Service Business Website",
+    industry: "Home & Local Services",
+    description:
+      "Clean multi-page service layout featuring clear above-the-fold messaging, mobile tap-to-call visibility, and direct quote inquiry paths.",
+  },
+  {
+    id: "example-landing-page",
+    title: "Service Offer Landing Page",
+    industry: "Small Business Campaigns",
+    description:
+      "Focused single-offer landing structure built for cold outreach and local search traffic with straightforward form and contact blocks.",
+  },
+  {
+    id: "example-redesign",
+    title: "Small Business Website Redesign",
+    industry: "Multi-Service Businesses",
+    description:
+      "Modernized navigation, readable service breakdowns, Google Maps integration, and mobile-first responsiveness.",
+  },
+];
+
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -89,6 +136,10 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     ? getProductsByPillar("digital-products")
     : [];
   const isServiceCategory = category.categoryGroup === "service";
+  const isWebDesignCategory = category.slug === "website-web-design";
+  const summaryTracks = isWebDesignCategory
+    ? WEB_DESIGN_SERVICE_SCOPE
+    : category.plannedTracks;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFFFF]">
@@ -134,34 +185,67 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 </h1>
 
                 <p className="mt-5 max-w-[620px] text-base leading-[1.65] text-[#475569] sm:text-lg">
-                  {category.overview}
+                  {isWebDesignCategory
+                    ? "PEVLUNO creates clean, professional, mobile-friendly websites for small businesses—designed to make your services easy to understand and make contacting you effortless."
+                    : category.overview}
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  {isDigitalProductsCategory ? (
-                    <Button href="#product-groups" variant="primary" size="lg">
-                      Explore Product Groups ({productGroups.length})
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </Button>
+                  {isWebDesignCategory ? (
+                    <>
+                      <Button href="/contact" variant="primary" size="lg">
+                        Request a Quote
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button
+                        href="/products/free-website-and-online-marketing-checkup"
+                        variant="outline"
+                        size="lg"
+                      >
+                        Get Your Free Checkup
+                      </Button>
+                    </>
+                  ) : isDigitalProductsCategory ? (
+                    <>
+                      <Button href="#product-groups" variant="primary" size="lg">
+                        Explore Product Groups ({productGroups.length})
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button href="/categories" variant="outline" size="lg">
+                        Browse All Categories
+                      </Button>
+                    </>
                   ) : isActive && services.length > 0 ? (
-                    <Button href="#services" variant="primary" size="lg">
-                      View Services ({services.length})
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </Button>
+                    <>
+                      <Button href="#services" variant="primary" size="lg">
+                        View Services ({services.length})
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button href="/categories" variant="outline" size="lg">
+                        Browse All Categories
+                      </Button>
+                    </>
                   ) : isActive && products.length > 0 ? (
-                    <Button href="#category-products" variant="primary" size="lg">
-                      View {category.name} Products ({products.length})
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </Button>
+                    <>
+                      <Button href="#category-products" variant="primary" size="lg">
+                        View {category.name} Products ({products.length})
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button href="/categories" variant="outline" size="lg">
+                        Browse All Categories
+                      </Button>
+                    </>
                   ) : (
-                    <Button href="/products" variant="primary" size="lg">
-                      View Active Catalog
-                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </Button>
+                    <>
+                      <Button href="/products" variant="primary" size="lg">
+                        View Active Catalog
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      </Button>
+                      <Button href="/categories" variant="outline" size="lg">
+                        Browse All Categories
+                      </Button>
+                    </>
                   )}
-                  <Button href="/categories" variant="outline" size="lg">
-                    Browse All Categories
-                  </Button>
                 </div>
               </div>
 
@@ -179,27 +263,31 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                       </Badge>
                     </div>
                     <CardTitle className="mt-3 text-[#0F172A]">
-                      {isActive
-                        ? isDigitalProductsCategory
-                          ? "Product Architecture"
-                          : isServiceCategory
-                            ? "Core Service Areas"
-                            : "Category Focus Areas"
-                        : "Planned Scope"}
+                      {isWebDesignCategory
+                        ? "Website Design Services"
+                        : isActive
+                          ? isDigitalProductsCategory
+                            ? "Product Architecture"
+                            : isServiceCategory
+                              ? "Core Service Areas"
+                              : "Category Focus Areas"
+                          : "Planned Scope"}
                     </CardTitle>
                     <CardDescription>
-                      {isActive
-                        ? isDigitalProductsCategory
-                          ? "Practical, ready-to-use digital resources organized for businesses and marketers."
-                          : isServiceCategory
-                            ? `Core capabilities included in the ${category.name} service category.`
-                            : `Structured workflow areas covered within the ${category.name} catalog.`
-                        : `Planned workflow and template tracks for ${category.name} when published.`}
+                      {isWebDesignCategory
+                        ? "Practical deliverables included across our small-business website creation and redesign projects."
+                        : isActive
+                          ? isDigitalProductsCategory
+                            ? "Practical, ready-to-use digital resources organized for businesses and marketers."
+                            : isServiceCategory
+                              ? `Core capabilities included in the ${category.name} service category.`
+                              : `Structured workflow areas covered within the ${category.name} catalog.`
+                          : `Planned workflow and template tracks for ${category.name} when published.`}
                     </CardDescription>
                   </CardHeader>
 
                   <ul className="mt-5 flex flex-col gap-2.5 border-t border-[#E2E8F0] pt-5">
-                    {category.plannedTracks.map((track) => (
+                    {summaryTracks.map((track) => (
                       <li
                         key={track}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0F172A]"
@@ -258,25 +346,96 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
             ) : null}
           </>
         ) : isActive && services.length > 0 ? (
-          <Section id="services" surface="soft" bordered>
-            <Container>
-              <SectionHeader
-                eyebrow={category.name}
-                title={`${category.name} Services`}
-                description="Review our core website and web design service offerings below. Select any service to inspect its scope and overview."
-              />
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {services.map((service) => (
-                  <CategoryServiceCard
-                    key={service.id}
-                    categorySlug={category.slug}
-                    categoryName={category.name}
-                    service={service}
-                  />
-                ))}
-              </div>
-            </Container>
-          </Section>
+          <>
+            <Section id="services" surface="soft" bordered>
+              <Container>
+                <SectionHeader
+                  eyebrow={category.name}
+                  title={`${category.name} Services`}
+                  description="Review our core website and web design service offerings below. Select any service to inspect its scope or request a quote."
+                />
+                <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {services.map((service) => (
+                    <CategoryServiceCard
+                      key={service.id}
+                      categorySlug={category.slug}
+                      categoryName={category.name}
+                      service={service}
+                    />
+                  ))}
+                </div>
+              </Container>
+            </Section>
+
+            {isWebDesignCategory ? (
+              <Section
+                id="website-examples"
+                surface="white"
+                className="border-b border-[#E2E8F0]"
+              >
+                <Container>
+                  <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <SectionHeader
+                      eyebrow="Selected Website Work"
+                      title="Website Examples"
+                      description="Structured website layouts built for clarity and mobile usability. Live interactive demo links will appear here as completed showcase sites are published."
+                    />
+                    <Button
+                      href="/contact"
+                      variant="primary"
+                      size="md"
+                      className="self-start md:self-auto"
+                    >
+                      Request a Quote
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    </Button>
+                  </div>
+
+                  <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                    {WEBSITE_EXAMPLES.map((example) => (
+                      <Card key={example.id} tone="soft" className="flex flex-col">
+                        <div className="flex h-36 flex-col items-center justify-center rounded-[var(--radius-md)] border border-dashed border-[#CBD5E1] bg-[#FFFFFF] p-4 text-center">
+                          <Badge variant="neutral">
+                            {example.demoUrl ? "Live Demo" : "Demo Placeholder"}
+                          </Badge>
+                          <p className="mt-2 text-xs text-[#475569]">
+                            {example.industry}
+                          </p>
+                        </div>
+
+                        <CardHeader className="mt-4 flex-1">
+                          <CardTitle className="text-lg text-[#0F172A]">
+                            {example.title}
+                          </CardTitle>
+                          <CardDescription>{example.description}</CardDescription>
+                        </CardHeader>
+
+                        <div className="mt-5 border-t border-[#E2E8F0] pt-4">
+                          {example.demoUrl ? (
+                            <Button
+                              href={example.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              variant="outline"
+                              size="sm"
+                            >
+                              View Demo
+                              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            </Button>
+                          ) : (
+                            <Button href="/contact" variant="outline" size="sm">
+                              Request a Quote
+                              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            </Button>
+                          )}
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                </Container>
+              </Section>
+            ) : null}
+          </>
         ) : isActive && products.length > 0 ? (
           <Section id="category-products" surface="soft" bordered>
             <Container>

@@ -31,6 +31,9 @@ export function Header() {
   }, []);
 
   const isNavItemActive = (href: string): boolean => {
+    if (href === "/") {
+      return pathname === "/";
+    }
     if (href.startsWith("/#")) {
       return false;
     }
@@ -57,7 +60,7 @@ export function Header() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-5 md:flex lg:gap-8"
+            className="hidden items-center gap-4 lg:flex lg:gap-6"
           >
             {siteConfig.navItems.map((item) => {
               const active = isNavItemActive(item.href);
@@ -79,7 +82,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <Button href={siteConfig.primaryCta.href} variant="primary" size="sm">
               {siteConfig.primaryCta.label}
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -88,7 +91,7 @@ export function Header() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-200 hover:bg-[#F8FAFC] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] transition-colors duration-200 hover:bg-[#F8FAFC] lg:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
@@ -107,8 +110,8 @@ export function Header() {
       <div
         id="mobile-navigation"
         className={cn(
-          "overflow-hidden border-t border-[#E2E8F0] bg-[#FFFFFF] transition-all duration-200 ease-out md:hidden",
-          mobileOpen ? "max-h-[380px] opacity-100" : "pointer-events-none max-h-0 border-t-0 opacity-0"
+          "overflow-hidden border-t border-[#E2E8F0] bg-[#FFFFFF] transition-all duration-200 ease-out lg:hidden",
+          mobileOpen ? "max-h-[440px] opacity-100" : "pointer-events-none max-h-0 border-t-0 opacity-0"
         )}
       >
         <Container className="py-4">

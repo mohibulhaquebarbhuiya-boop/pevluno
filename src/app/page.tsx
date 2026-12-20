@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
-import { PillarsSection } from "@/components/home/PillarsSection";
 import { FeaturedProductsSection } from "@/components/home/FeaturedProductsSection";
-import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
+import { PillarsSection } from "@/components/home/PillarsSection";
+import { AboutContactSection } from "@/components/home/AboutContactSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
 export const metadata: Metadata = {
@@ -21,11 +21,11 @@ export default function HomePage() {
       <Header />
       <main id="main-content" className="flex-1">
         <HeroSection />
-        <PillarsSection />
         <FeaturedProductsSection />
-        <CategoriesSection />
         <BenefitsSection />
         <HowItWorksSection />
+        <PillarsSection />
+        <AboutContactSection />
         <FinalCtaSection />
       </main>
       <Footer />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Globe, Layers, Check } from "lucide-react";
+import { ArrowRight, Check, Globe, Megaphone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import {
@@ -15,22 +15,28 @@ import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { CATALOG_CATEGORIES, CATALOG_PRODUCTS } from "@/data/catalog";
 
+const checkupHighlights = [
+  "Website clarity, mobile usability & call-to-action check",
+  "Basic online visibility & local presence review",
+  "Short list of practical improvements sent by email",
+];
+
 export function FeaturedProductsSection() {
   const websiteCategory = CATALOG_CATEGORIES.find(
     (category) => category.slug === "website-web-design"
   );
-  const upcomingCategories = CATALOG_CATEGORIES.filter(
-    (category) => category.status === "Coming Soon"
+  const workflowProducts = CATALOG_PRODUCTS.filter(
+    (product) => product.id !== "free-website-marketing-checkup"
   );
 
   return (
-    <Section id="products" surface="white">
+    <Section id="offerings" surface="soft" bordered>
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
-            eyebrow="Active Offerings & Roadmap"
-            title="Active Products, Checkups & Service Tracks"
-            description="Start with our currently available digital workflows and complimentary website checkup, explore dedicated Website & Web Design services, or review upcoming pillars marked Coming Soon."
+            eyebrow="Available Today"
+            title="Core Services & Active Digital Products"
+            description="Start with a complimentary review of your current website and online marketing, explore mobile-friendly Web Design services, or browse ready-to-use HVAC AI workflows."
           />
           <Button
             href="/products"
@@ -38,31 +44,88 @@ export function FeaturedProductsSection() {
             size="md"
             className="self-start md:self-auto"
           >
-            View Full Catalog
+            View All Products
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
         </div>
 
-        {/* All three currently active catalog items (Free Workflows, $9 Workflows, Free Checkup) */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CATALOG_PRODUCTS.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {/* Two flagship offers: Free Website Checkup & Web Design Services */}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <Card tone="white" interactive className="flex flex-col">
+            <CardHeader>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Badge variant="accent">Free Lead Review</Badge>
+                <Badge variant="neutral">Small Businesses</Badge>
+              </div>
 
-        {/* Active Website & Web Design service category + Coming Soon multi-niche roadmap */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <div className="flex items-center gap-3">
+                  <IconBox icon={Megaphone} variant="accent" size="sm" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569]">
+                      Digital Service &bull; No Obligation
+                    </p>
+                    <p className="text-sm font-semibold text-[#0F172A]">
+                      Delivered by Email in 2&ndash;3 Business Days
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <CardTitle className="mt-3 text-[#0F172A]">
+                <Link
+                  href="/products/free-website-and-online-marketing-checkup"
+                  className="transition-colors duration-150 hover:text-[#2563EB]"
+                >
+                  Free Website &amp; Online Marketing Checkup
+                </Link>
+              </CardTitle>
+              <CardDescription>
+                Find out what may be holding your website and online presence
+                back. Get a practical review of your website, visibility, user
+                experience, and basic online marketing setup.
+              </CardDescription>
+            </CardHeader>
+
+            <ul className="mt-5 flex flex-1 flex-col gap-2.5 text-sm text-[#475569]">
+              {checkupHighlights.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <CardFooter className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#475569]">
+                Available for small businesses across multiple industries.
+              </span>
+              <Button
+                href="/products/free-website-and-online-marketing-checkup"
+                variant="primary"
+                size="sm"
+              >
+                Get Your Free Checkup
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Button>
+            </CardFooter>
+          </Card>
+
           {websiteCategory ? (
-            <Card tone="soft" interactive className="flex flex-col">
+            <Card tone="white" interactive className="flex flex-col">
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="primary">Separate Service Category</Badge>
+                  <Badge variant="primary">Main Service Offer</Badge>
                   <Badge variant="accent">
-                    {websiteCategory.services?.length ?? 0} Services Active
+                    {websiteCategory.services?.length ?? 0} Core Services
                   </Badge>
                 </div>
 
-                <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                   <div className="flex items-center gap-3">
                     <IconBox icon={Globe} variant="primary" size="sm" />
                     <div className="min-w-0">
@@ -70,16 +133,25 @@ export function FeaturedProductsSection() {
                         {websiteCategory.name}
                       </p>
                       <p className="text-sm font-semibold text-[#0F172A]">
-                        Active Business &amp; Service Category
+                        Mobile-Friendly Business Websites
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <CardTitle className="mt-3 text-[#0F172A]">
-                  {websiteCategory.name} Services
+                  <Link
+                    href={`/categories/${websiteCategory.slug}`}
+                    className="transition-colors duration-150 hover:text-[#2563EB]"
+                  >
+                    Web Design Services
+                  </Link>
                 </CardTitle>
-                <CardDescription>{websiteCategory.summary}</CardDescription>
+                <CardDescription>
+                  Professional business websites, redesigns, landing pages,
+                  contact forms, and ongoing website updates built for small
+                  businesses.
+                </CardDescription>
               </CardHeader>
 
               {websiteCategory.services && websiteCategory.services.length > 0 ? (
@@ -103,91 +175,35 @@ export function FeaturedProductsSection() {
               ) : null}
 
               <CardFooter className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#475569]">
-                  Available across all industries
-                </span>
+                <Link
+                  href="/contact"
+                  className="text-xs font-semibold text-[#475569] transition-colors duration-150 hover:text-[#2563EB]"
+                >
+                  Request a Quote
+                </Link>
                 <Button
                   href={`/categories/${websiteCategory.slug}`}
                   variant="primary"
                   size="sm"
                 >
-                  View Web Design Services
+                  Explore Web Design
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </Button>
               </CardFooter>
             </Card>
           ) : null}
+        </div>
 
-          <Card tone="soft" interactive className="flex flex-col">
-            <CardHeader>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Badge variant="neutral">Platform Expansion</Badge>
-                <Badge variant="neutral">Coming Soon</Badge>
-              </div>
-
-              <div className="mt-3 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#FFFFFF] p-4">
-                <div className="flex items-center gap-3">
-                  <IconBox icon={Layers} variant="accent" size="sm" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569]">
-                      Upcoming Pillars &amp; Verticals
-                    </p>
-                    <p className="text-sm font-semibold text-[#0F172A]">
-                      Planned Multi-Niche Rollout
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <CardTitle className="mt-3 text-[#0F172A]">
-                Software &amp; SaaS, Templates &amp; Industry Niches
-              </CardTitle>
-              <CardDescription>
-                Future catalog phases expand Software &amp; SaaS utilities, setup
-                services, cross-industry templates, and additional local verticals.
-              </CardDescription>
-            </CardHeader>
-
-            <ul className="mt-5 flex flex-1 flex-col gap-2 text-sm text-[#475569]">
-              <li className="flex items-start gap-2">
-                <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span>Software &amp; SaaS utilities (Coming Soon)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span>AI Marketing &amp; Business Templates (Coming Soon)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span>
-                  {upcomingCategories.length} upcoming categories including Dental,
-                  Plumbing, Roofing, Cleaning &amp; Real Estate
-                </span>
-              </li>
-            </ul>
-
-            <CardFooter className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#475569]">
-                {upcomingCategories.length} categories marked Coming Soon
-              </span>
-              <Button href="/categories" variant="outline" size="sm">
-                Browse Categories
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </Button>
-            </CardFooter>
-          </Card>
+        {/* Active Digital Workflow Packs */}
+        <div id="products" className="mt-10">
+          <h3 className="mb-5 text-sm font-bold uppercase tracking-[0.08em] text-[#475569]">
+            Active Digital Workflow Packs
+          </h3>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {workflowProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </Container>
     </Section>

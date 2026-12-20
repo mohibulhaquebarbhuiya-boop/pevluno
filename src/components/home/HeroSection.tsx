@@ -12,64 +12,56 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="animate-fade-up lg:col-span-7">
             <Badge variant="primary" className="mb-5">
-              Multi-Pillar Digital Business Platform
+              Digital Solutions for Small Businesses
             </Badge>
 
             <h1 className="max-w-[680px] text-[2.25rem] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0F172A] sm:text-[2.875rem] lg:text-[3.25rem]">
-              Digital Products, Software, Web Design &amp; Services for Businesses
+              Practical Digital Solutions for Small Businesses
             </h1>
 
             <p className="mt-5 max-w-[580px] text-base leading-[1.65] text-[#475569] sm:text-lg">
-              A unified platform bringing together practical digital products, upcoming
-              SaaS tools, dedicated website &amp; web design, digital marketing workflows,
-              implementation support, and expanding industry niches.
+              PEVLUNO provides practical digital products, website services,
+              marketing support, and implementation solutions for small
+              businesses.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href="/products" variant="primary" size="lg">
-                Explore Catalog
+              <Button
+                href="/products/free-website-and-online-marketing-checkup"
+                variant="primary"
+                size="lg"
+              >
+                Get Your Free Checkup
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Button>
-              <Button href="/categories" variant="outline" size="lg">
-                Browse Categories
+              <Button href="/categories/website-web-design" variant="outline" size="lg">
+                Explore Web Design
               </Button>
             </div>
 
-            <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-[#E2E8F0] pt-6 sm:grid-cols-3">
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Digital Products</p>
+                <p className="text-sm font-semibold text-[#0F172A]">
+                  Free Website Checkup
+                </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Workflows, templates &amp; playbooks
+                  Practical website &amp; visibility review by email
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Software &amp; SaaS</p>
+                <p className="text-sm font-semibold text-[#0F172A]">
+                  Web Design Services
+                </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Upcoming browser-based tools
+                  Mobile-friendly sites, redesigns &amp; landing pages
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Website &amp; Web Design</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Dedicated website services
+                <p className="text-sm font-semibold text-[#0F172A]">
+                  AI Marketing Workflows
                 </p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Digital Marketing</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Marketing checkups &amp; workflows
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Implementation &amp; Setup</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  Configuration &amp; onboarding support
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F172A]">Industry Niches</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
-                  HVAC active &amp; expanding verticals
+                  Ready-to-use HVAC packs &amp; practical guides
                 </p>
               </div>
             </div>

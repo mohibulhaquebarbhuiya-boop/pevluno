@@ -4,9 +4,7 @@ import {
   Layers,
   Wrench,
   CheckCircle2,
-  Blocks,
   Compass,
-  BookOpen,
   Globe,
   Megaphone,
   Building2,
@@ -26,7 +24,7 @@ export interface HomepagePillarItem {
   id: string;
   title: string;
   tag: string;
-  status: "Active" | "Coming Soon";
+  status: "Available Now" | "Coming Soon";
   description: string;
   highlights: string[];
   icon: LucideIcon;
@@ -98,17 +96,17 @@ export const homepagePillars: HomepagePillarItem[] = [
     id: "digital-products",
     title: "Digital Products",
     tag: "Templates & Workflows",
-    status: "Active",
+    status: "Available Now",
     description:
-      "Practical, ready-to-use AI workflows, marketing templates, business documents, prompt packs, and playbooks for businesses and marketers.",
+      "Ready-to-use HVAC AI marketing workflows available today, with additional business templates and playbooks in development.",
     highlights: [
-      "AI Marketing Workflows & Prompt Packs",
-      "Marketing & Business Templates & Playbooks",
-      "Includes active HVAC workflows (Free & $9)",
+      "2 Free & 15 Paid ($9) HVAC AI Marketing Workflows (Available Now)",
+      "Cross-industry AI workflow packs (Coming Soon)",
+      "Business & marketing templates (Coming Soon)",
     ],
     icon: FileText,
     accentTone: "primary",
-    href: "/categories/digital-products",
+    href: "/products",
     ctaLabel: "Explore Digital Products",
   },
   {
@@ -119,133 +117,133 @@ export const homepagePillars: HomepagePillarItem[] = [
     description:
       "Focused browser-based software utilities and lightweight SaaS tools planned across upcoming platform phases.",
     highlights: [
-      "Lightweight intake and scheduling utilities (Planned)",
-      "Workflow and campaign organization tools (Planned)",
-      "Modular browser-first architecture (Coming Soon)",
+      "Lightweight intake and scheduling utilities (Coming Soon)",
+      "Workflow and campaign organization tools (Coming Soon)",
+      "Modular browser-first tools (Coming Soon)",
     ],
     icon: Layers,
     accentTone: "accent",
     href: "/offerings#software-saas",
-    ctaLabel: "Explore software roadmap",
+    ctaLabel: "View Software Roadmap",
   },
   {
     id: "website-web-design",
     title: "Website & Web Design",
     tag: "Service Category",
-    status: "Active",
+    status: "Available Now",
     description:
-      "Dedicated top-level website and web design services—completely separate from digital marketing and industry niches—built for clarity and usability.",
+      "Mobile-friendly business websites, redesigns, landing pages, and ongoing website maintenance built for clarity and usability.",
     highlights: [
-      "Website Creation & Website Redesign",
-      "Landing Page Creation & Website Maintenance",
-      "Website Conversion Optimization",
+      "Website Creation & Website Redesign (Available Now)",
+      "Landing Page Creation & Maintenance (Available Now)",
+      "Website Conversion Optimization (Available Now)",
     ],
     icon: Globe,
     accentTone: "primary",
     href: "/categories/website-web-design",
-    ctaLabel: "Explore Website & Web Design",
+    ctaLabel: "Explore Web Design",
   },
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    tag: "Marketing Pillar",
-    status: "Active",
+    tag: "Marketing & Review",
+    status: "Available Now",
     description:
-      "Dedicated digital marketing evaluations and structured campaign workflows to strengthen local visibility, messaging, and lead follow-up.",
+      "Complimentary website and online marketing reviews for small businesses, paired with structured local marketing workflows.",
     highlights: [
-      "Free Website & Online Marketing Checkup",
-      "Active HVAC AI marketing workflow packs",
-      "Cross-industry AI Marketing & Workflows (Coming Soon)",
+      "Free Website & Online Marketing Checkup (Available Now)",
+      "HVAC AI Marketing Workflow Packs (Available Now)",
+      "Additional campaign playbooks (Coming Soon)",
     ],
     icon: Megaphone,
     accentTone: "accent",
     href: "/products/free-website-and-online-marketing-checkup",
-    ctaLabel: "Explore Digital Marketing",
+    ctaLabel: "Get Your Free Checkup",
   },
   {
     id: "implementation-setup",
     title: "Implementation & Setup",
     tag: "Digital Services",
-    status: "Active",
+    status: "Coming Soon",
     description:
-      "Structured configuration, setup support, and practical onboarding to help businesses put digital tools and workflows into operation.",
+      "Website setup is available through our Web Design services today, while standalone workflow configuration and automation setup expand next.",
     highlights: [
-      "Complimentary review & setup intake (Active)",
-      "Workflow configuration & documentation setup (Coming Soon)",
-      "Tailored implementation support (Coming Soon)",
+      "Website setup & launch support (Available with Web Design)",
+      "Custom workflow configuration (Coming Soon)",
+      "Ongoing onboarding packages (Coming Soon)",
     ],
     icon: Wrench,
     accentTone: "navy",
-    href: "/offerings#digital-services",
-    ctaLabel: "View Implementation & Setup",
+    href: "/contact",
+    ctaLabel: "Contact PEVLUNO",
   },
   {
     id: "industry-niches",
     title: "Industry Niches",
     tag: "Multi-Niche Rollout",
-    status: "Active",
+    status: "Coming Soon",
     description:
-      "Dedicated industry tracks starting with active HVAC resources and expanding across additional local service verticals.",
+      "HVAC AI workflow packs are available today; dedicated niche workflow collections for additional local industries are coming soon.",
     highlights: [
-      "HVAC category active (3 offerings available)",
-      "Dental, Plumbing, Roofing & Cleaning (Coming Soon)",
-      "Real Estate & Other Local Services (Coming Soon)",
+      "HVAC AI Marketing Workflows (Available Now)",
+      "Dental, Plumbing & Roofing packs (Coming Soon)",
+      "Cleaning, Real Estate & local trades (Coming Soon)",
     ],
     icon: Building2,
     accentTone: "navy",
     href: "/categories",
-    ctaLabel: "Browse industry niches",
+    ctaLabel: "Browse Categories",
   },
 ];
 
 export const benefitItems: BenefitItem[] = [
   {
-    id: "practical-execution",
-    title: "Built for Practical Execution",
+    id: "practical-solutions",
+    title: "Practical Digital Solutions",
     description:
-      "Every product, tool, and service focuses on real operational bottlenecks—intake, documentation, follow-up, and delivery—without unnecessary complexity.",
+      "Tools, websites, and reviews built around day-to-day small-business priorities—visibility, mobile usability, and clear customer inquiries.",
     icon: CheckCircle2,
   },
   {
-    id: "modular-architecture",
-    title: "Modular Across Niches",
+    id: "clear-communication",
+    title: "Clear, Straightforward Communication",
     description:
-      "Start with a single digital template or software utility, then add adjacent workflows and implementation services only when your team needs them.",
-    icon: Blocks,
-  },
-  {
-    id: "consistent-structure",
-    title: "Consistent System Structure",
-    description:
-      "Resources share a clean naming, documentation, and workflow format so teams do not have to relearn a different structure for every tool.",
+      "Plain-English recommendations and transparent scope without confusing jargon, inflated promises, or hidden steps.",
     icon: Compass,
   },
   {
-    id: "clear-documentation",
-    title: "Clear Setup Documentation",
+    id: "mobile-friendly-websites",
+    title: "Mobile-Friendly Website Solutions",
     description:
-      "Each release is structured with step-by-step usage notes and plain-English checklists to keep onboarding straightforward.",
-    icon: BookOpen,
+      "Clean, responsive website structures designed so visitors on phones and desktops can find services and contact you effortlessly.",
+    icon: Globe,
+  },
+  {
+    id: "useful-implementation",
+    title: "Focused on Real Implementation",
+    description:
+      "Workflows, templates, and implementation support designed for real business needs—prioritizing useful execution over unnecessary complexity.",
+    icon: Wrench,
   },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     stepNumber: "01",
-    title: "Choose Your Category & Format",
+    title: "Start With a Checkup or Service",
     description:
-      "Select the industry niche or business function you are working on, then pick a digital product, SaaS tool, or digital service.",
+      "Request a complimentary Website & Online Marketing Checkup, explore Website & Web Design services, or start with our active AI marketing workflows.",
   },
   {
     stepNumber: "02",
-    title: "Configure for Your Workflow",
+    title: "Get Clear Recommendations",
     description:
-      "Adapt templates to your terminology, activate the software tools your team uses, or scope implementation support around your stack.",
+      "Receive practical, plain-English feedback on your website and online visibility—or review tailored project scope for a new or redesigned site.",
   },
   {
     stepNumber: "03",
-    title: "Expand as Operations Grow",
+    title: "Implement & Grow Steadily",
     description:
-      "Add new playbooks, automations, and niche modules from the same unified platform as your business processes evolve.",
+      "Apply actionable improvements, launch a clean mobile-friendly website, and add digital workflow tools as your business grows.",
   },
 ];

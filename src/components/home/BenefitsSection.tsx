@@ -9,9 +9,9 @@ export function BenefitsSection() {
     <Section id="why-us" surface="white">
       <Container>
         <SectionHeader
-          eyebrow="Why Choose These Resources"
-          title="Practical Structure Over Clutter"
-          description="Designed around clear workflows, modular adoption, and consistent documentation so teams can put tools to work without unnecessary overhead."
+          eyebrow="Practical Trust"
+          title="Why Businesses Choose PEVLUNO"
+          description="Practical digital solutions, clear communication, and tools designed for real small-business needs—without unnecessary complexity."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">

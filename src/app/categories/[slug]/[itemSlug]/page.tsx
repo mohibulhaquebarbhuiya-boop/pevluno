@@ -119,16 +119,16 @@ export default async function CategoryServiceDetailPage({
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Button href="/contact" variant="primary" size="lg">
+                    Request a Quote
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </Button>
                   <Button
                     href={`/categories/${category.slug}#services`}
-                    variant="primary"
+                    variant="outline"
                     size="lg"
                   >
                     Back to {category.name}
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  </Button>
-                  <Button href="/products" variant="outline" size="lg">
-                    View Full Catalog
                   </Button>
                 </div>
               </div>

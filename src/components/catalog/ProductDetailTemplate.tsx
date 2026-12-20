@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Layers, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Layers, Mail, ShieldCheck, Users } from "lucide-react";
 import type { CatalogProduct } from "@/data/catalog";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -21,6 +21,19 @@ const CHECKUP_SAMPLE_ITEMS = [
   "Website clarity: Make the main service and primary call-to-action easier to understand.",
   "Mobile experience: Improve spacing, readability, and button visibility on smaller screens.",
   "Local conversion: Make phone, contact, and location information easier for visitors to find.",
+] as const;
+
+const CHECKUP_INDUSTRY_EXAMPLES = [
+  "HVAC",
+  "Dental",
+  "Plumbing",
+  "Roofing",
+  "Cleaning",
+  "Painting",
+  "Auto Repair",
+  "Real Estate",
+  "Salons",
+  "Other local businesses",
 ] as const;
 
 /**
@@ -54,7 +67,9 @@ export function ProductDetailTemplate({
                 {!isCheckup ? (
                   <Badge variant="primary">{product.pillarLabel}</Badge>
                 ) : null}
-                <Badge variant="neutral">{product.categoryName}</Badge>
+                <Badge variant="neutral">
+                  {isCheckup ? "Small Businesses" : product.categoryName}
+                </Badge>
                 <Badge variant={isFree ? "accent" : "navy"}>
                   {isCheckup
                     ? "Free Service"
@@ -95,7 +110,9 @@ export function ProductDetailTemplate({
                       Product Overview
                     </p>
                     <p className="mt-1 text-base font-bold text-[#0F172A]">
-                      {product.pillarLabel} &bull; {product.categoryName}
+                      {isCheckup
+                        ? "Free Service \u2022 Multi-Industry"
+                        : `${product.pillarLabel} \u2022 ${product.categoryName}`}
                     </p>
                   </div>
                   <span className="text-2xl font-extrabold text-[#0F172A]">
@@ -136,7 +153,11 @@ export function ProductDetailTemplate({
         <Container>
           <SectionHeader
             eyebrow="Who It Is For"
-            title={`Designed for ${product.categoryName} Teams & Operators`}
+            title={
+              isCheckup
+                ? "Designed for Small Business Owners & Local Teams"
+                : `Designed for ${product.categoryName} Teams & Operators`
+            }
             description={
               isCheckup
                 ? "Written in plain American English, with clear next steps you can act on."
@@ -157,6 +178,26 @@ export function ProductDetailTemplate({
               </Card>
             ))}
           </div>
+
+          {isCheckup ? (
+            <Card tone="white" padding="compact" className="mt-8">
+              <p className="text-sm font-semibold text-[#0F172A] sm:text-base">
+                Available for small businesses across multiple industries.
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                This complimentary review is open to local service and small
+                businesses regardless of industry—while dedicated industry workflow
+                packs continue expanding in phases.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {CHECKUP_INDUSTRY_EXAMPLES.map((industry) => (
+                  <Badge key={industry} variant="neutral">
+                    {industry}
+                  </Badge>
+                ))}
+              </div>
+            </Card>
+          ) : null}
         </Container>
       </Section>
 
@@ -392,6 +433,40 @@ export function ProductDetailTemplate({
           ) : null}
         </Container>
       </Section>
+
+      {/* Checkup Review & Delivery */}
+      {isCheckup ? (
+        <Section surface="white" spacing="compact">
+          <Container size="narrow">
+            <Card tone="soft" padding="default">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                <IconBox icon={Mail} variant="primary" size="md" />
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+                    Reviewed &amp; Delivered by PEVLUNO
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
+                    Your checkup is reviewed by the PEVLUNO digital marketing
+                    team and delivered by email.
+                  </p>
+                  <div className="mt-4 rounded-[var(--radius-md)] border border-[#E2E8F0] bg-[#FFFFFF] p-4 text-sm leading-relaxed text-[#475569]">
+                    <p className="font-semibold text-[#0F172A]">
+                      Typical turnaround:
+                    </p>
+                    <p className="mt-1">
+                      Most checkup results are delivered within{" "}
+                      <strong className="font-semibold text-[#0F172A]">
+                        2&ndash;3 business days
+                      </strong>{" "}
+                      after your request is received.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </Container>
+        </Section>
+      ) : null}
     </>
   );
 }
